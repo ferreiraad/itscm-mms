@@ -13,9 +13,9 @@ flowchart LR
   M6[M6<br/>multi-cloud adapters]
   M0 --> M1 --> M2 --> M3 --> M4 --> M5 --> M6
 
-  classDef done fill:#f3e8c8,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef next fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
-  classDef later fill:#edf1f3,stroke:#6b7f89,color:#031525,stroke-width:2px;
+  classDef done fill:#fbe6e8,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef next fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
+  classDef later fill:#f4f4f4,stroke:#777777,color:#1d1d1b,stroke-width:2px;
   class M0 done;
   class M1,M2 next;
   class M3,M4,M5,M6 later;

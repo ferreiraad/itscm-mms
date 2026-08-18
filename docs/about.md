@@ -8,7 +8,7 @@ Descrição recomendada para o campo **About**:
 
 Website recomendado:
 
-`https://ferreiraad.github.io/disaster-recovery-control-plane/`
+`https://ferreiraad.github.io/itscm-mms/`
 
 ## Tópicos do repositório
 

@@ -39,10 +39,10 @@ flowchart LR
   A --> V
   V --> H --> E
 
-  classDef pipeline fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
-  classDef policy fill:#f4e8c1,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef provider fill:#e6eaf0,stroke:#6b7c8c,color:#031525,stroke-width:2px;
-  classDef proof fill:#e8eee8,stroke:#526a59,color:#031525,stroke-width:2px;
+  classDef pipeline fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
+  classDef policy fill:#f7d7da,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef provider fill:#eeeeee,stroke:#777777,color:#1d1d1b,stroke-width:2px;
+  classDef proof fill:#eeeeee,stroke:#666666,color:#1d1d1b,stroke-width:2px;
   class P pipeline;
   class D,R,S policy;
   class O,G,A provider;
@@ -98,8 +98,8 @@ flowchart TB
   MED --> GT
   HIGH --> GT
 
-  classDef portable fill:#f4e8c1,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef provider fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
+  classDef portable fill:#f7d7da,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef provider fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
   class L,LOW,MED,HIGH portable;
   class OE,GT provider;
 ```

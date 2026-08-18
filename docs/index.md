@@ -68,8 +68,8 @@ flowchart LR
   KA --> D
   V --> ES
 
-  classDef source fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
-  classDef core fill:#f3e8c8,stroke:#9a7628,color:#031525,stroke-width:2px;
+  classDef source fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
+  classDef core fill:#fbe6e8,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
   class GH,TF,GC,KA,ES source;
   class D,N,X,P,O,V core;
 ```

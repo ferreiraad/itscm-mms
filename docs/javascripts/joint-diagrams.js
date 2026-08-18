@@ -129,7 +129,7 @@
         root: { magnet: false },
         body: { fill: theme.fill, stroke: theme.stroke, strokeWidth: node.kind === "decision" ? 2 : 1.5, rx: node.kind === "terminal" ? 18 : 5, ry: node.kind === "terminal" ? 18 : 5 },
         header: { fill: theme.accent, stroke: theme.stroke, strokeWidth: 1.5, height: hasHeader ? 20 : 6, rx: 5, ry: 5 },
-        headerText: { text: hasHeader ? node.groupLabel : "", fill: "#071f27", fontFamily: "Inter, sans-serif", fontSize: 8.5, fontWeight: 800, letterSpacing: .15 },
+        headerText: { text: hasHeader ? node.groupLabel : "", fill: "#1d1d1b", fontFamily: "Inter, sans-serif", fontSize: 8.5, fontWeight: 800, letterSpacing: .15 },
         bodyText: { text: node.label, fill: palette.ink, fontFamily: "Inter, sans-serif", fontSize: 11.5, fontWeight: 700, lineHeight: 14.5, textWrap: { width: -22, height: -13, ellipsis: true } }
       }
     });

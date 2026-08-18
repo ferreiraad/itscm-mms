@@ -1,9 +1,9 @@
 site_name: StormHarbor
 site_description: Continuous recovery readiness for Terraform, Google Cloud, Kubernetes and GitOps
-site_url: https://ferreiraad.github.io/disaster-recovery-control-plane/
-repo_url: https://github.com/ferreiraad/disaster-recovery-control-plane
-repo_name: ferreiraad/disaster-recovery-control-plane
-edit_uri: edit/main/docs/
+site_url: https://ferreiraad.github.io/itscm-mms/
+repo_url: https://github.com/ferreiraad/itscm-mms
+repo_name: ferreiraad/itscm-mms
+edit_uri: edit/develop/docs/
 
 theme:
   name: material
@@ -116,7 +116,7 @@ extra:
   generator: false
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/ferreiraad/disaster-recovery-control-plane
+      link: https://github.com/ferreiraad/itscm-mms
       name: Repositório no GitHub
   status:
     simulation: Simulação segura

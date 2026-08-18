@@ -28,10 +28,10 @@ flowchart LR
   R --> G
   G --> W
 
-  classDef service fill:#f3e8c8,stroke:#9a7628,color:#031525,stroke-width:3px;
-  classDef code fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
-  classDef cloud fill:#f4e8c1,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef data fill:#e6eaf0,stroke:#6b7c8c,color:#031525,stroke-width:2px;
+  classDef service fill:#fbe6e8,stroke:#e30613,color:#1d1d1b,stroke-width:3px;
+  classDef code fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
+  classDef cloud fill:#f7d7da,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef data fill:#eeeeee,stroke:#777777,color:#1d1d1b,stroke-width:2px;
   class S service;
   class R,T,G code;
   class P,N,K,W cloud;

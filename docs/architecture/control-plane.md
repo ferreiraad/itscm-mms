@@ -74,11 +74,11 @@ flowchart TB
   OR --> OT
   EV --> ES
 
-  classDef experience fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
-  classDef source fill:#f4e8c1,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef core fill:#f3e8c8,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef execute fill:#e6eaf0,stroke:#6b7c8c,color:#031525,stroke-width:2px;
-  classDef persist fill:#e8eee8,stroke:#526a59,color:#031525,stroke-width:2px;
+  classDef experience fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
+  classDef source fill:#f7d7da,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef core fill:#fbe6e8,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef execute fill:#eeeeee,stroke:#777777,color:#1d1d1b,stroke-width:2px;
+  classDef persist fill:#eeeeee,stroke:#666666,color:#1d1d1b,stroke-width:2px;
   class UI,API,APP experience;
   class DR,TG,TB,GO,GA,KA,VA source;
   class IN,IV,DG,PE,OR,EV,PR core;
@@ -139,10 +139,10 @@ flowchart LR
   C --> RG
   C --> E
 
-  classDef management fill:#f3e8c8,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef vault fill:#f4e8c1,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef protected fill:#ffe8e8,stroke:#b83a3a,color:#031525,stroke-width:2px;
-  classDef recovery fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
+  classDef management fill:#fbe6e8,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef vault fill:#f7d7da,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef protected fill:#fdebed,stroke:#b0000c,color:#1d1d1b,stroke-width:2px;
+  classDef recovery fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
   class C,P,Q,K management;
   class S,E vault;
   class G,D,I protected;

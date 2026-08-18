@@ -14,9 +14,9 @@ flowchart LR
 
   I --> S --> D --> H --> B
 
-  classDef event fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
-  classDef technical fill:#f3e8c8,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef business fill:#f4e8c1,stroke:#9a7628,color:#031525,stroke-width:2px;
+  classDef event fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
+  classDef technical fill:#fbe6e8,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef business fill:#f7d7da,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
   class I,S event;
   class D,H technical;
   class B business;

@@ -52,11 +52,11 @@ flowchart TD
   X --> E
   E --> R
 
-  classDef entry fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
-  classDef gate fill:#f4e8c1,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef scenario fill:#e6eaf0,stroke:#6b7c8c,color:#031525,stroke-width:2px;
-  classDef proof fill:#f3e8c8,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef reject fill:#ffe8e8,stroke:#b83a3a,color:#031525,stroke-width:2px;
+  classDef entry fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
+  classDef gate fill:#f7d7da,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef scenario fill:#eeeeee,stroke:#777777,color:#1d1d1b,stroke-width:2px;
+  classDef proof fill:#fbe6e8,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef reject fill:#fdebed,stroke:#b0000c,color:#1d1d1b,stroke-width:2px;
   class M entry;
   class C,S gate;
   class F,G,T,I,D,K,X scenario;
@@ -99,9 +99,9 @@ flowchart LR
   K --> C
   X --> C
 
-  classDef phase fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
-  classDef evidence fill:#f3e8c8,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef cleanup fill:#f4e8c1,stroke:#9a7628,color:#031525,stroke-width:2px;
+  classDef phase fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
+  classDef evidence fill:#fbe6e8,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef cleanup fill:#f7d7da,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
   class F,I,T,D,K,X phase;
   class A evidence;
   class C cleanup;

@@ -17,11 +17,11 @@ flowchart TB
 
   E --> G --> C --> A --> R --> P
 
-  classDef experience fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
-  classDef governance fill:#f4e8c1,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef control fill:#f3e8c8,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef execution fill:#e6eaf0,stroke:#6b7c8c,color:#031525,stroke-width:2px;
-  classDef proof fill:#e8eee8,stroke:#526a59,color:#031525,stroke-width:2px;
+  classDef experience fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
+  classDef governance fill:#f7d7da,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef control fill:#fbe6e8,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef execution fill:#eeeeee,stroke:#777777,color:#1d1d1b,stroke-width:2px;
+  classDef proof fill:#eeeeee,stroke:#666666,color:#1d1d1b,stroke-width:2px;
   class E experience;
   class G governance;
   class C control;

@@ -88,7 +88,7 @@ const evidence = {
     finishedAt: finishedAt.toISOString(),
   },
   source: {
-    repository: env.GITHUB_REPOSITORY ?? 'local/disaster-recovery-control-plane',
+    repository: env.GITHUB_REPOSITORY ?? 'ferreiraad/itscm-mms',
     revision: sourceRevision,
     workflow: env.GITHUB_WORKFLOW ?? 'local-simulation',
     actor: env.GITHUB_ACTOR ?? 'local-user',

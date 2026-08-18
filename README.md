@@ -1,6 +1,6 @@
 # StormHarbor
 
-[![DR simulation](https://github.com/ferreiraad/disaster-recovery-control-plane/actions/workflows/disaster-recovery-simulation.yml/badge.svg)](https://github.com/ferreiraad/disaster-recovery-control-plane/actions/workflows/disaster-recovery-simulation.yml)
+[![DR simulation](https://github.com/ferreiraad/itscm-mms/actions/workflows/disaster-recovery-simulation.yml/badge.svg)](https://github.com/ferreiraad/itscm-mms/actions/workflows/disaster-recovery-simulation.yml)
 [![Documentation](https://img.shields.io/badge/docs-MkDocs-526CFE)](docs/index.md)
 [![Status](https://img.shields.io/badge/status-safe%20simulation-0B7285)](#estado-do-projeto)
 

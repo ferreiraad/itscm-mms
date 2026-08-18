@@ -26,10 +26,10 @@ flowchart LR
   OP --> FLUX
   FLUX --> WORK
 
-  classDef outside fill:#f3e8c8,stroke:#9a7628,color:#031525,stroke-width:3px;
-  classDef api fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
-  classDef crd fill:#f4e8c1,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef runtime fill:#e6eaf0,stroke:#6b7c8c,color:#031525,stroke-width:2px;
+  classDef outside fill:#fbe6e8,stroke:#e30613,color:#1d1d1b,stroke-width:3px;
+  classDef api fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
+  classDef crd fill:#f7d7da,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef runtime fill:#eeeeee,stroke:#777777,color:#1d1d1b,stroke-width:2px;
   class CP outside;
   class API api;
   class PLAN,TARGET,RUN crd;
@@ -171,10 +171,10 @@ flowchart TD
   S --> R --> G
   H --> F
 
-  classDef observe fill:#e7edf3,stroke:#274c77,color:#031525,stroke-width:2px;
-  classDef decide fill:#f4e8c1,stroke:#9a7628,color:#031525,stroke-width:2px;
-  classDef mutate fill:#e6eaf0,stroke:#6b7c8c,color:#031525,stroke-width:2px;
-  classDef record fill:#f3e8c8,stroke:#9a7628,color:#031525,stroke-width:2px;
+  classDef observe fill:#f4f4f4,stroke:#c0000d,color:#1d1d1b,stroke-width:2px;
+  classDef decide fill:#f7d7da,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
+  classDef mutate fill:#eeeeee,stroke:#777777,color:#1d1d1b,stroke-width:2px;
+  classDef record fill:#fbe6e8,stroke:#e30613,color:#1d1d1b,stroke-width:2px;
   class W,G,L observe;
   class P,D,H decide;
   class A mutate;
