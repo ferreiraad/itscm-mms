@@ -15,6 +15,7 @@ test('mock engine emits structured evidence without external mutations', async (
     env: {
       ...process.env,
       DR_CONFIRMATION: 'SIMULATE',
+      DR_DRY_RUN: 'true',
       DR_SCENARIO: 'database-recovery',
       DR_TARGET: 'sample-database-dr-restore',
       DR_RECOVERY_POINT_AGE_MINUTES: '5',
@@ -26,10 +27,27 @@ test('mock engine emits structured evidence without external mutations', async (
 
   const evidence = JSON.parse(await readFile(join(directory, 'database-recovery.json'), 'utf8'));
   assert.equal(evidence.run.result, 'PASSED');
+  assert.equal(evidence.run.dryRun, true);
   assert.equal(evidence.guardrails.externalMutations, 0);
   assert.equal(evidence.objectives.actualRpoMinutes, 5);
   assert.deepEqual(evidence.phases.map(({ name }) => name), ['catalog', 'restore', 'validate']);
   assert.match(evidence.integrity.contentDigest, /^[a-f0-9]{64}$/);
+});
+
+test('mock engine fails closed when dry-run mode is disabled', async () => {
+  await assert.rejects(
+    execFileAsync(process.execPath, [script.pathname], {
+      env: {
+        ...process.env,
+        DR_CONFIRMATION: 'SIMULATE',
+        DR_DRY_RUN: 'false',
+        DR_SCENARIO: 'terraform-drift',
+        DR_PHASES: 'plan',
+        DR_TERRAFORM_SCENARIO: 'resource-deleted',
+      },
+    }),
+    /DR_DRY_RUN must be true/,
+  );
 });
 
 test('mock engine fails closed when confirmation is absent', async () => {

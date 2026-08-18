@@ -92,6 +92,7 @@ To simulate locally without external access:
 
 ```bash
 DR_CONFIRMATION=SIMULATE \
+DR_DRY_RUN=true \
 DR_SCENARIO=terraform-drift \
 DR_PHASES=immutable-source,backend-init,refresh-only-plan,classify,policy-evaluation \
 DR_TERRAFORM_SCENARIO=resource-deleted \

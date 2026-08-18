@@ -4,6 +4,7 @@ on:
   workflow_call:
     inputs:
       gitops_path: { required: true, type: string }
+      dry_run: { required: false, type: boolean, default: true }
       confirmation: { required: true, type: string }
   workflow_dispatch:
     inputs:
@@ -12,6 +13,11 @@ on:
         required: true
         default: clusters/recovery
         type: string
+      dry_run:
+        description: Simulate without external mutations
+        required: true
+        default: true
+        type: boolean
       confirmation:
         description: Type SIMULATE to confirm
         required: true
@@ -26,6 +32,7 @@ jobs:
     timeout-minutes: 10
     env:
       DR_CONFIRMATION: ${{ inputs.confirmation }}
+      DR_DRY_RUN: ${{ inputs.dry_run }}
       DR_SCENARIO: flux-bootstrap
       DR_GITOPS_PATH: ${{ inputs.gitops_path }}
       DR_PHASES: cluster-readiness,immutable-revision,controller-install,source-ready,kustomizations,helm-releases,workload-health

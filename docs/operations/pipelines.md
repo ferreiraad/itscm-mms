@@ -6,7 +6,7 @@ The pipelines are an acceptance harness for contracts and guardrails. They imita
 
 They all have:
 
-- `workflow_dispatch` and the literal confirmation `SIMULATE`;
+- `workflow_dispatch`, a default-on `dry_run` switch, and the literal confirmation `SIMULATE`;
 - `contents: read`, without `id-token: write`;
 - inputs passed through the environment, never interpolated directly into the shell;
 - a pinned and verified runtime;
@@ -78,6 +78,8 @@ flowchart TD
 | `simulate-ai-analysis.yml` | provider, tier, reasoning, task type, and data class in closed enums | data policy, model resolution, structured analysis, validation, human review |
 | `simulate-full-recovery.yml` | dependency order and `always` cleanup | composes six workflows and validates every artifact |
 
+Select `all-pipelines` in the main workflow to execute the full six-stage recovery chain and the AI-analysis pipeline in one manual dry run.
+
 ## Full project loss
 
 ```joint
@@ -116,6 +118,7 @@ Main inputs:
 | Variable | Rule |
 | --- | --- |
 | `DR_CONFIRMATION` | must be `SIMULATE` |
+| `DR_DRY_RUN` | defaults to `true`; any other value fails closed because live adapters are unavailable |
 | `DR_SCENARIO` | closed enum |
 | `DR_PHASES` | nonempty list without duplicates |
 | `DR_TARGET` | suffix and format compatible with the scenario |
@@ -155,6 +158,7 @@ Output JSON:
 
 ```bash
 DR_CONFIRMATION=SIMULATE \
+DR_DRY_RUN=true \
 DR_AI_PROVIDER=codex-cloud \
 DR_AI_MODEL_TIER=balanced \
 DR_AI_REASONING_LEVEL=medium \
@@ -169,6 +173,7 @@ The same workflow accepts `gemini-vertex-ai` or `gemini-api`. In mock mode, it r
 
 ```bash
 DR_CONFIRMATION=SIMULATE \
+DR_DRY_RUN=true \
 DR_SCENARIO=gke-recovery \
 DR_TARGET=sample-gke-dr-sandbox \
 DR_PHASES=target-identity,private-network,cluster,operator-install,policy-health \

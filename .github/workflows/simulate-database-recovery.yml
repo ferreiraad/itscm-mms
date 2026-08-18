@@ -5,6 +5,7 @@ on:
     inputs:
       restore_target: { required: true, type: string }
       recovery_point_age_minutes: { required: true, type: string }
+      dry_run: { required: false, type: boolean, default: true }
       confirmation: { required: true, type: string }
   workflow_dispatch:
     inputs:
@@ -18,6 +19,11 @@ on:
         required: true
         default: "5"
         type: string
+      dry_run:
+        description: Simulate without external mutations
+        required: true
+        default: true
+        type: boolean
       confirmation:
         description: Type SIMULATE to confirm
         required: true
@@ -32,6 +38,7 @@ jobs:
     timeout-minutes: 10
     env:
       DR_CONFIRMATION: ${{ inputs.confirmation }}
+      DR_DRY_RUN: ${{ inputs.dry_run }}
       DR_SCENARIO: database-recovery
       DR_TARGET: ${{ inputs.restore_target }}
       DR_RECOVERY_POINT_AGE_MINUTES: ${{ inputs.recovery_point_age_minutes }}

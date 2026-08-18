@@ -27,6 +27,7 @@ function parseNonNegativeInteger(value, field) {
 }
 
 if (env.DR_CONFIRMATION !== 'SIMULATE') fail('confirmation must equal SIMULATE');
+if ((env.DR_DRY_RUN ?? 'true') !== 'true') fail('live execution is unavailable; DR_DRY_RUN must be true');
 if (!allowedScenarios.has(env.DR_SCENARIO)) fail(`unsupported scenario: ${env.DR_SCENARIO ?? '<empty>'}`);
 
 const phases = (env.DR_PHASES ?? '').split(',').map((phase) => phase.trim()).filter(Boolean);
@@ -82,6 +83,7 @@ const evidence = {
   run: {
     id: runId,
     mode: 'simulation',
+    dryRun: true,
     scenario: env.DR_SCENARIO,
     result: 'PASSED',
     startedAt: startedAt.toISOString(),
@@ -101,6 +103,7 @@ const evidence = {
     mockExecutionDurationMs: phaseRuns.reduce((total, phase) => total + phase.mockDurationMs, 0),
   },
   guardrails: {
+    dryRun: true,
     confirmation: 'accepted',
     permissions: 'repository-read-only',
     cloudIdentityRequested: false,
@@ -129,6 +132,7 @@ const summary = [
   '| Gate | Result |',
   '| --- | --- |',
   '| Confirmation | PASSED |',
+  '| Dry run | enabled |',
   '| Repository permissions | read-only |',
   '| Cloud identity | not requested |',
   '| External mutations | 0 |',

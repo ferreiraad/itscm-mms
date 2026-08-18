@@ -4,6 +4,7 @@ on:
   workflow_call:
     inputs:
       recovery_cluster: { required: true, type: string }
+      dry_run: { required: false, type: boolean, default: true }
       confirmation: { required: true, type: string }
   workflow_dispatch:
     inputs:
@@ -12,6 +13,11 @@ on:
         required: true
         default: sample-gke-dr-sandbox
         type: string
+      dry_run:
+        description: Simulate without external mutations
+        required: true
+        default: true
+        type: boolean
       confirmation:
         description: Type SIMULATE to confirm
         required: true
@@ -26,6 +32,7 @@ jobs:
     timeout-minutes: 10
     env:
       DR_CONFIRMATION: ${{ inputs.confirmation }}
+      DR_DRY_RUN: ${{ inputs.dry_run }}
       DR_SCENARIO: gke-recovery
       DR_TARGET: ${{ inputs.recovery_cluster }}
       DR_PHASES: target-identity,private-network,secondary-ranges,quota-and-budget,cluster,workload-identity,operator-install,policy-health

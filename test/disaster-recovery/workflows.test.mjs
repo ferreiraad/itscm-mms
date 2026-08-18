@@ -42,6 +42,7 @@ test('every simulation is read-only and delegates to the evidence-producing mock
 
     if (!['disaster-recovery-simulation.yml', 'simulate-full-recovery.yml'].includes(name)) {
       assert.match(content, /DR_CONFIRMATION: \$\{\{ inputs\.confirmation \}\}/, `${name} must pass confirmation through env`);
+      assert.match(content, /DR_DRY_RUN: \$\{\{ inputs\.dry_run \}\}/, `${name} must pass dry-run mode through env`);
       assert.match(content, /node scripts\/simulate-(?:recovery|ai-provider)\.mjs/, `${name} must use a shared mock engine`);
       assert.match(content, /actions\/upload-artifact@v4/, `${name} must publish structured evidence`);
       assert.match(content, /retention-days: 30/, `${name} must define mock evidence retention`);
@@ -57,13 +58,14 @@ test('simulation workflows declare explicit ordered phases', async () => {
   }
 });
 
-test('orchestrators forward confirmation to fail-closed component workflows', async () => {
+test('orchestrators forward fail-closed controls to component workflows', async () => {
   const workflows = await loadWorkflows();
 
   for (const orchestratorName of ['disaster-recovery-simulation.yml', 'simulate-full-recovery.yml']) {
     const orchestrator = workflows.find(({ name }) => name === orchestratorName)?.content;
     assert.ok(orchestrator, `${orchestratorName} must exist`);
     assert.match(orchestrator, /confirmation: \$\{\{ inputs\.confirmation \}\}/);
+    assert.match(orchestrator, /dry_run: \$\{\{ inputs\.dry_run \}\}/);
   }
 });
 
@@ -88,6 +90,7 @@ test('the main workflow conditionally routes every scenario', async () => {
   const main = workflows.find(({ name }) => name === 'disaster-recovery-simulation.yml')?.content;
 
   assert.ok(main, 'main workflow must exist');
+  assert.match(main, /inputs\.scenario == 'all-pipelines'/);
   for (const scenario of [
     'full-project-loss',
     'gcp-project-loss',
@@ -99,6 +102,13 @@ test('the main workflow conditionally routes every scenario', async () => {
     'ai-analysis',
   ]) {
     assert.match(main, new RegExp(`inputs\\.scenario == '${scenario}'`));
+  }
+});
+
+test('every workflow exposes a default-on dry-run switch', async () => {
+  for (const { name, content } of await loadWorkflows()) {
+    assert.match(content, /^\s{6}dry_run:$/m, `${name} must expose dry_run for manual dispatch`);
+    assert.match(content, /dry_run:[\s\S]*?default: true[\s\S]*?type: boolean/, `${name} must default dry_run to true`);
   }
 });
 

@@ -44,6 +44,7 @@ const taskType = env.DR_AI_TASK_TYPE;
 const dataClassification = env.DR_AI_DATA_CLASSIFICATION ?? 'metadata-only';
 
 if (env.DR_CONFIRMATION !== 'SIMULATE') reject('confirmation must equal SIMULATE');
+if ((env.DR_DRY_RUN ?? 'true') !== 'true') reject('live execution is unavailable; DR_DRY_RUN must be true');
 if (!providers.has(provider)) reject(`unsupported provider: ${provider ?? '<empty>'}`);
 if (!tiers.has(tier)) reject(`unsupported model tier: ${tier ?? '<empty>'}`);
 if (!reasoningLevels.has(reasoningLevel)) reject(`unsupported reasoning level: ${reasoningLevel ?? '<empty>'}`);
@@ -78,6 +79,7 @@ const evidence = {
   schemaVersion: '1.0.0',
   run: {
     mode: 'simulation',
+    dryRun: true,
     scenario: 'ai-analysis',
     result: 'PASSED',
     startedAt: startedAt.toISOString(),
@@ -99,6 +101,7 @@ const evidence = {
     promptPersisted: false,
   },
   guardrails: {
+    dryRun: true,
     providerCalled: false,
     credentialsRead: false,
     toolsEnabled: false,
@@ -131,6 +134,7 @@ const summary = [
   `| Reasoning | \`${reasoningLevel}\` |`,
   `| AI task type | \`${taskType}\` |`,
   `| Data classification | \`${dataClassification}\` |`,
+  '| Dry run | enabled |',
   '| External provider called | no |',
   '| Human approval required | yes |',
   '',
