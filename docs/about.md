@@ -1,10 +1,10 @@
-# Sobre a StormHarbor
+# Sobre o Disaster Recovery Control Plane
 
 ## GitHub About
 
 Descrição recomendada para o campo **About**:
 
-> StormHarbor is a federated disaster recovery control plane for Terraform, GCP, Kubernetes and GitOps, with continuous ITSCM readiness and auditable recovery evidence.
+> Disaster Recovery Control Plane is a federated control plane for Terraform, GCP, Kubernetes and GitOps, with continuous ITSCM readiness and auditable recovery evidence.
 
 Website recomendado:
 
@@ -34,4 +34,4 @@ Os tópicos foram escolhidos para representar problema, arquitetura, integraçõ
 
 ## Mensagem curta
 
-**StormHarbor — Discover dependencies. Prove recoverability. Orchestrate recovery.**
+**Disaster Recovery Control Plane — Discover dependencies. Prove recoverability. Orchestrate recovery.**

@@ -121,7 +121,7 @@ const outputPath = resolve(outputDirectory, 'ai-analysis.json');
 await writeFile(outputPath, `${JSON.stringify(evidence, null, 2)}\n`, { mode: 0o600 });
 
 const summary = [
-  '## StormHarbor AI provider simulation',
+  '## Disaster Recovery Control Plane AI provider simulation',
   '',
   '| Configuration | Effective value |',
   '| --- | --- |',

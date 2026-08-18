@@ -2,7 +2,7 @@
 
 ## Objetivo e limite
 
-A IA da StormHarbor é uma camada **advisory** para interpretar dados já descobertos. Ela não recebe autoridade cloud, não executa Terraform, não aplica manifests e não aprova recovery.
+A IA do Disaster Recovery Control Plane é uma camada **advisory** para interpretar dados já descobertos. Ela não recebe autoridade cloud, não executa Terraform, não aplica manifests e não aprova recovery.
 
 Casos de uso permitidos:
 
@@ -73,7 +73,7 @@ O tier não deve selecionar silenciosamente “o modelo mais novo”. Um registr
 
 Os IDs são defaults iniciais, não um contrato eterno. Mudanças passam por evals e nova versão do registry. O uso de modelo preview deve ser bloqueado em recovery real salvo policy explícita.
 
-A documentação OpenAI posiciona Luna para alto volume, Terra para equilíbrio e Sol para capacidade máxima; a família GPT-5.6 expõe esforços `none`, `low`, `medium`, `high`, `xhigh` e `max`. A StormHarbor usa inicialmente a interseção portátil `low|medium|high`. [OpenAI model guidance](https://developers.openai.com/api/docs/guides/latest-model/)
+A documentação OpenAI posiciona Luna para alto volume, Terra para equilíbrio e Sol para capacidade máxima; a família GPT-5.6 expõe esforços `none`, `low`, `medium`, `high`, `xhigh` e `max`. O Disaster Recovery Control Plane usa inicialmente a interseção portátil `low|medium|high`. [OpenAI model guidance](https://developers.openai.com/api/docs/guides/latest-model/)
 
 No Gemini, modelos atuais usam `thinking_level` com suporte dependente do modelo; a camada portátil também restringe a `low|medium|high`. [Gemini thinking](https://ai.google.dev/gemini-api/docs/thinking)
 

@@ -1,4 +1,4 @@
-# StormHarbor
+# Disaster Recovery Control Plane
 
 [![DR simulation](https://github.com/ferreiraad/itscm-mms/actions/workflows/disaster-recovery-simulation.yml/badge.svg)](https://github.com/ferreiraad/itscm-mms/actions/workflows/disaster-recovery-simulation.yml)
 [![Documentation](https://img.shields.io/badge/docs-MkDocs-526CFE)](docs/index.md)

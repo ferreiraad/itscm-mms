@@ -2,7 +2,7 @@
 
 ## Definição
 
-A StormHarbor é uma plataforma de **Continuous Disaster Recovery Readiness** baseada no conceito de Disaster Recovery Control Plane. Seu resultado principal não é apenas executar restore: é informar, com dados atuais, se cada serviço está recuperável e quais riscos impedem o cumprimento de RTO e RPO.
+O Disaster Recovery Control Plane é uma plataforma de **Continuous Disaster Recovery Readiness**. Seu resultado principal não é apenas executar restore: é informar, com dados atuais, se cada serviço está recuperável e quais riscos impedem o cumprimento de RTO e RPO.
 
 ## Escopo funcional
 

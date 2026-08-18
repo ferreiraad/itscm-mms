@@ -1,4 +1,4 @@
-site_name: StormHarbor
+site_name: Disaster Recovery Control Plane
 site_description: Continuous recovery readiness for Terraform, Google Cloud, Kubernetes and GitOps
 site_url: https://ferreiraad.github.io/itscm-mms/
 repo_url: https://github.com/ferreiraad/itscm-mms
@@ -121,4 +121,4 @@ extra:
   status:
     simulation: Simulação segura
 
-copyright: Documentação do StormHarbor
+copyright: Documentação do Disaster Recovery Control Plane

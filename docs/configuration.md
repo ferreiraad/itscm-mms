@@ -6,7 +6,7 @@ Use um documento YAML versionado como contrato principal, validado por JSON Sche
 
 Uma configuração somente por variáveis parece simples, mas se torna difícil de validar e auditar quando há múltiplos repositórios, projetos, fases e feature toggles. YAML mantém as relações explícitas; JSON Schema fornece validação e permite rejeitar planos inválidos antes de qualquer execução.
 
-O `dr.config.yaml` é o contrato global da StormHarbor, mesmo usando a convenção `apiVersion`/`kind`. Ele não se torna automaticamente um objeto Kubernetes. O control plane valida e congela esse plano, então materializa apenas o recorte Kubernetes como `DisasterRecoveryPlan`, `RecoveryTarget` e `RecoveryRun` depois que as CRDs correspondentes estiverem instaladas no API server.
+O `dr.config.yaml` é o contrato global do Disaster Recovery Control Plane, mesmo usando a convenção `apiVersion`/`kind`. Ele não se torna automaticamente um objeto Kubernetes. O control plane valida e congela esse plano, então materializa apenas o recorte Kubernetes como `DisasterRecoveryPlan`, `RecoveryTarget` e `RecoveryRun` depois que as CRDs correspondentes estiverem instaladas no API server.
 
 ## Camadas de configuração
 

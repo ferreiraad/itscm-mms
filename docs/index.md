@@ -1,5 +1,5 @@
 ---
-title: StormHarbor
+title: Disaster Recovery Control Plane
 description: Visão unificada e continuamente reconciliada da capacidade de recuperação.
 hide:
   - navigation
@@ -8,11 +8,11 @@ hide:
 
 <div class="hero" markdown>
 
-# StormHarbor
+# Disaster Recovery Control Plane
 
 **Recuperação deixa de ser uma promessa.**
 
-O Disaster Recovery Control Plane da StormHarbor transforma repositórios, cloud, clusters, backups e políticas em uma visão verificável de **recovery readiness** — sem retirar de cada sistema a autoridade sobre seu próprio domínio.
+O Disaster Recovery Control Plane transforma repositórios, cloud, clusters, backups e políticas em uma visão verificável de **recovery readiness** — sem retirar de cada sistema a autoridade sobre seu próprio domínio.
 
 [Conhecer a arquitetura](architecture/control-plane.md){ .md-button .md-button--primary }
 [Explorar as simulações](operations/pipelines.md){ .md-button }
