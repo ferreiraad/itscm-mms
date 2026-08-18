@@ -1,21 +1,21 @@
-# Pipelines de simulação
+# Simulation pipelines
 
-## Objetivo
+## Purpose
 
-As pipelines são um acceptance harness para contratos e guardrails. Elas imitam recovery com dados sintéticos, produzem evidência verificável e **não** executam `terraform`, `gcloud`, `kubectl` ou `flux`.
+The pipelines are an acceptance harness for contracts and guardrails. They imitate recovery with synthetic data, produce verifiable evidence, and **do not** run `terraform`, `gcloud`, `kubectl`, or `flux`.
 
-Todas possuem:
+They all have:
 
-- `workflow_dispatch` e confirmação literal `SIMULATE`;
-- `contents: read`, sem `id-token: write`;
-- inputs recebidos por environment, nunca interpolados diretamente no shell;
-- runtime fixado e verificado;
-- fases explícitas e ordenadas;
-- motor compartilhado `scripts/simulate-recovery.mjs`;
-- artifact JSON com retenção declarada;
-- Job Summary legível por operador.
+- `workflow_dispatch` and the literal confirmation `SIMULATE`;
+- `contents: read`, without `id-token: write`;
+- inputs passed through the environment, never interpolated directly into the shell;
+- a pinned and verified runtime;
+- explicit, ordered phases;
+- the shared `scripts/simulate-recovery.mjs` engine;
+- a JSON artifact with declared retention;
+- an operator-readable Job Summary.
 
-## Fluxo principal
+## Main flow
 
 ```joint
 flowchart TD
@@ -64,19 +64,19 @@ flowchart TD
   class Z reject;
 ```
 
-## Catálogo de cenários
+## Scenario catalog
 
-| Workflow | Guardrails específicos | Fases simuladas |
+| Workflow | Specific guardrails | Simulated phases |
 | --- | --- | --- |
-| `disaster-recovery-simulation.yml` | roteamento exato e concurrency por repositório | delega um cenário |
-| `simulate-gcp-project-loss.yml` | target `-dr-sandbox` | contexto, billing/labels, project, APIs, KMS, backend, handoff |
-| `simulate-terraform-drift.yml` | cenário em allowlist e zero mutation | source SHA, backend metadata, refresh-only plan, classify, policy |
-| `simulate-iam-recovery.yml` | snapshot dentro do RPO e sem chaves privadas | catalog, normalize, redact, integrity, dependency order, restore |
-| `simulate-database-recovery.yml` | target novo `-dr-restore` e recovery point dentro do RPO | catalog, checksum, isolated restore, connectivity, schema/query |
-| `simulate-gke-recovery.yml` | cluster `-dr-sandbox` | target UID, network, quota, cluster, WI, Operator, policy/health |
-| `simulate-flux-bootstrap.yml` | path relativo sem traversal | cluster, revision, controllers, sources, Kustomize, Helm, health |
-| `simulate-ai-analysis.yml` | provider, tier, reasoning, task type e data class em enums fechados | data policy, model resolution, structured analysis, validation, human review |
-| `simulate-full-recovery.yml` | dependency order e cleanup `always` | compõe seis workflows e valida todos os artifacts |
+| `disaster-recovery-simulation.yml` | exact routing and per-repository concurrency | delegates one scenario |
+| `simulate-gcp-project-loss.yml` | `-dr-sandbox` target | context, billing/labels, project, APIs, KMS, backend, handoff |
+| `simulate-terraform-drift.yml` | allowlisted scenario and zero mutations | source SHA, backend metadata, refresh-only plan, classify, policy |
+| `simulate-iam-recovery.yml` | snapshot within RPO and no private keys | catalog, normalize, redact, integrity, dependency order, restore |
+| `simulate-database-recovery.yml` | new `-dr-restore` target and recovery point within RPO | catalog, checksum, isolated restore, connectivity, schema/query |
+| `simulate-gke-recovery.yml` | `-dr-sandbox` cluster | target UID, network, quota, cluster, WI, Operator, policy/health |
+| `simulate-flux-bootstrap.yml` | relative path without traversal | cluster, revision, controllers, sources, Kustomize, Helm, health |
+| `simulate-ai-analysis.yml` | provider, tier, reasoning, task type, and data class in closed enums | data policy, model resolution, structured analysis, validation, human review |
+| `simulate-full-recovery.yml` | dependency order and `always` cleanup | composes six workflows and validates every artifact |
 
 ## Full project loss
 
@@ -107,21 +107,21 @@ flowchart LR
   class C cleanup;
 ```
 
-O aggregate job baixa os artifacts dos componentes, rejeita cenário ausente, resultado diferente de `PASSED` ou qualquer mutação externa, preserva a ordem e cria um manifesto com digest próprio.
+The aggregate job downloads component artifacts, rejects a missing scenario, any result other than `PASSED`, or any external mutation, preserves order, and creates a manifest with its own digest.
 
-## Contrato do mock engine
+## Mock-engine contract
 
-Inputs principais:
+Main inputs:
 
-| Variável | Regra |
+| Variable | Rule |
 | --- | --- |
-| `DR_CONFIRMATION` | deve ser `SIMULATE` |
-| `DR_SCENARIO` | enum fechado |
-| `DR_PHASES` | lista não vazia sem duplicatas |
-| `DR_TARGET` | suffix e formato compatíveis com o cenário |
-| `DR_*_AGE_MINUTES` | inteiro não negativo dentro do target RPO |
-| `DR_GITOPS_PATH` | relativo e sem path traversal |
-| `DR_EVIDENCE_DIRECTORY` | diretório do artifact; valor interno do runner |
+| `DR_CONFIRMATION` | must be `SIMULATE` |
+| `DR_SCENARIO` | closed enum |
+| `DR_PHASES` | nonempty list without duplicates |
+| `DR_TARGET` | suffix and format compatible with the scenario |
+| `DR_*_AGE_MINUTES` | nonnegative integer within the target RPO |
+| `DR_GITOPS_PATH` | relative and without path traversal |
+| `DR_EVIDENCE_DIRECTORY` | artifact directory; internal runner value |
 
 Output JSON:
 
@@ -149,9 +149,9 @@ Output JSON:
 }
 ```
 
-`not-signed-mock` é intencional e impede confundir scaffolding com evidência de produção.
+`not-signed-mock` is intentional and prevents the scaffold from being mistaken for production evidence.
 
-### Simular um AI provider
+### Simulate an AI provider
 
 ```bash
 DR_CONFIRMATION=SIMULATE \
@@ -163,9 +163,9 @@ DR_AI_DATA_CLASSIFICATION=metadata-only \
 node scripts/simulate-ai-provider.mjs
 ```
 
-O mesmo workflow aceita `gemini-vertex-ai` ou `gemini-api`. Em modo mock, ele resolve o modelo e valida todas as políticas sem ler credenciais nem chamar o provider.
+The same workflow accepts `gemini-vertex-ai` or `gemini-api`. In mock mode, it resolves the model and validates every policy without reading credentials or calling the provider.
 
-## Executar localmente
+## Run locally
 
 ```bash
 DR_CONFIRMATION=SIMULATE \
@@ -175,21 +175,21 @@ DR_PHASES=target-identity,private-network,cluster,operator-install,policy-health
 node scripts/simulate-recovery.mjs
 ```
 
-O arquivo será criado em `artifacts/evidence/gke-recovery.json`.
+The file will be created at `artifacts/evidence/gke-recovery.json`.
 
-## Evolução para adapters reais
+## Evolution toward real adapters
 
-A troca do mock por execução real deve manter o mesmo contrato de fase e evidência, acrescentando:
+Replacing the mock with real execution must preserve the same phase and evidence contract while adding:
 
-1. planning read-only e diff serializado;
-2. approval environment para `mode=recovery`;
-3. OIDC/WIF apenas no job mutável;
-4. action images e actions fixadas por digest/SHA;
-5. policy check imediatamente antes de cada mutation;
-6. timeout, retry classificado e idempotency key;
-7. validação independente do executor;
-8. cleanup sempre executado e evidenciado;
-9. assinatura KMS e upload para storage imutável.
+1. read-only planning and a serialized diff;
+2. an approval environment for `mode=recovery`;
+3. OIDC/WIF only in the mutating job;
+4. action images and actions pinned by digest/SHA;
+5. a policy check immediately before each mutation;
+6. timeout, classified retry, and an idempotency key;
+7. validation independent of the executor;
+8. cleanup that is always executed and evidenced;
+9. KMS signing and upload to immutable storage.
 
-!!! warning "Não habilitar schedule ainda"
-    Execução periódica deve entrar somente depois de orçamento, quotas, isolamento, cleanup sob falha, kill switch e emergency stop terem sido comprovados em ambientes descartáveis.
+!!! warning "Do not enable scheduling yet"
+    Periodic execution should be introduced only after budget, quotas, isolation, cleanup under failure, the kill switch, and emergency stop have been proven in disposable environments.

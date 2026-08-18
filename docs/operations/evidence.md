@@ -1,8 +1,8 @@
-# RTO, RPO e evidências
+# RTO, RPO, and evidence
 
-## Medição
+## Measurement
 
-RTO e RPO precisam de pontos de medição definidos por serviço.
+RTO and RPO require measurement points defined for each service.
 
 ```joint
 flowchart LR
@@ -24,14 +24,14 @@ flowchart LR
 
 - **Technical recovery time:** `T3 - T0`.
 - **Business recovery time:** `T4 - T0`.
-- **Execution time:** `T3 - T1`; útil operacionalmente, mas não substitui RTO.
-- **Actual RPO:** `T0 - timestamp do recovery point aplicado`.
+- **Execution time:** `T3 - T1`; operationally useful, but not a replacement for RTO.
+- **Actual RPO:** `T0 - timestamp of the applied recovery point`.
 
-Pausas de approval ou diagnóstico não devem desaparecer da métrica. Registre intervalos separadamente e apresente tempo total e breakdown.
+Approval or diagnostic pauses must not disappear from the metric. Record intervals separately and present both total time and a breakdown.
 
 ## Evidence bundle
 
-Cada run produz um manifesto e documentos de fase:
+Each run produces a manifest and phase documents:
 
 ```text
 evidence/<run-id>/
@@ -50,25 +50,25 @@ evidence/<run-id>/
     └── manifest.sig
 ```
 
-O manifesto registra schema version, tenant, run, mode, scenario, source revisions, execution plan digest, timestamps, objectives, actuals, result, artifact digests e versão do executor. Valores secretos e dados pessoais são redigidos antes da persistência.
+The manifest records the schema version, tenant, run, mode, scenario, source revisions, execution-plan digest, timestamps, objectives, actuals, result, artifact digests, and executor version. Secret values and personal data are redacted before persistence.
 
-## Integridade e retenção
+## Integrity and retention
 
-1. normalize documentos com serialização determinística;
-2. calcule SHA-256 de cada artifact;
-3. construa o manifesto com os digests;
-4. assine o manifesto com uma chave KMS fora do target;
-5. grave em bucket versionado com retenção;
-6. valide assinatura e completude ao consultar ou auditar.
+1. normalize documents with deterministic serialization;
+2. calculate the SHA-256 digest of each artifact;
+3. build the manifest with those digests;
+4. sign the manifest with a KMS key outside the target;
+5. write it to a versioned bucket with retention;
+6. validate signature and completeness when querying or auditing.
 
-Logs ajudam diagnóstico, mas não são sozinhos evidência suficiente. A evidência deve ligar input, policy decision, actor/identity, ação, target, timestamps e resultado.
+Logs help diagnosis, but are not sufficient evidence on their own. Evidence must link the input, policy decision, actor/identity, action, target, timestamps, and outcome.
 
-## Resultado do exercício
+## Exercise outcome
 
-| Status | Condição |
+| Status | Condition |
 | --- | --- |
-| `PASSED` | health/business gates passam, RTO/RPO atendidos e bundle íntegro |
-| `PASSED_WITH_FINDINGS` | serviço recuperado dentro dos objetivos, com gaps não bloqueantes |
-| `FAILED` | recuperação ou validação falha, ou objetivo é excedido |
-| `ABORTED` | kill switch, cancelamento ou approval revogado |
-| `INCONCLUSIVE` | evidência/fonte crítica indisponível; nunca equivale a sucesso |
+| `PASSED` | health/business gates pass, RTO/RPO are met, and the bundle is intact |
+| `PASSED_WITH_FINDINGS` | service recovered within objectives, with nonblocking gaps |
+| `FAILED` | recovery or validation fails, or an objective is exceeded |
+| `ABORTED` | kill switch, cancellation, or revoked approval |
+| `INCONCLUSIVE` | evidence or a critical source is unavailable; never equivalent to success |

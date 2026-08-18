@@ -1,16 +1,16 @@
-# Sobre o Disaster Recovery Control Plane
+# About the Disaster Recovery Control Plane
 
 ## GitHub About
 
-Descrição recomendada para o campo **About**:
+Recommended description for the **About** field:
 
 > Disaster Recovery Control Plane is a federated control plane for Terraform, GCP, Kubernetes and GitOps, with continuous ITSCM readiness and auditable recovery evidence.
 
-Website recomendado:
+Recommended website:
 
 `https://ferreiraad.github.io/itscm-mms/`
 
-## Tópicos do repositório
+## Repository topics
 
 ```text
 disaster-recovery
@@ -30,8 +30,8 @@ rto
 rpo
 ```
 
-Os tópicos foram escolhidos para representar problema, arquitetura, integrações e resultados mensuráveis, sem associar o produto a uma empresa específica.
+The topics represent the problem, architecture, integrations, and measurable outcomes without associating the product with a specific company.
 
-## Mensagem curta
+## Short message
 
 **Disaster Recovery Control Plane — Discover dependencies. Prove recoverability. Orchestrate recovery.**

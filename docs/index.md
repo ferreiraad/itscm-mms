@@ -1,6 +1,6 @@
 ---
 title: Disaster Recovery Control Plane
-description: Visão unificada e continuamente reconciliada da capacidade de recuperação.
+description: A unified, continuously reconciled view of recovery readiness.
 hide:
   - navigation
   - toc
@@ -10,46 +10,46 @@ hide:
 
 # Disaster Recovery Control Plane
 
-**Recuperação deixa de ser uma promessa.**
+**Recovery stops being a promise.**
 
-O Disaster Recovery Control Plane transforma repositórios, cloud, clusters, backups e políticas em uma visão verificável de **recovery readiness** — sem retirar de cada sistema a autoridade sobre seu próprio domínio.
+The Disaster Recovery Control Plane turns repositories, cloud environments, clusters, backups, and policies into a verifiable view of **recovery readiness**—without taking authority over its domain away from any system.
 
-[Conhecer a arquitetura](architecture/control-plane.md){ .md-button .md-button--primary }
-[Explorar as simulações](operations/pipelines.md){ .md-button }
+[Explore the architecture](architecture/control-plane.md){ .md-button .md-button--primary }
+[Explore the simulations](operations/pipelines.md){ .md-button }
 
 </div>
 
 <div class="metric-grid" markdown>
 <div class="metric-card" markdown>
 **FSoT**
-Autoridade distribuída por domínio
+Authority distributed by domain
 </div>
 <div class="metric-card" markdown>
 **ITSCM**
-Serviços, criticidade, RTO e RPO
+Services, criticality, RTO, and RPO
 </div>
 <div class="metric-card" markdown>
 **GCP-first**
-Cloud extensível por adapters
+Cloud extensible through adapters
 </div>
 <div class="metric-card" markdown>
 **Evidence-driven**
-Cada teste produz prova auditável
+Every test produces auditable proof
 </div>
 </div>
 
-## Uma visão operacional única
+## A unified operational view
 
-O produto não tenta copiar todos os sistemas para um repositório. Ele mantém um índice operacional e um grafo de dependências, continuamente reconciliados com as fontes autoritativas.
+The product does not try to copy every system into one repository. It maintains an operational index and a dependency graph that are continuously reconciled with authoritative sources.
 
 ```joint
 flowchart LR
-  subgraph S[FONTES AUTORITATIVAS]
-    GH[GitHub<br/>planos e desired state]
+  subgraph S[AUTHORITATIVE SOURCES]
+    GH[GitHub<br/>plans and desired state]
     TF[Terraform backend<br/>runtime state]
     GC[GCP APIs<br/>cloud actual state]
     KA[Kubernetes API<br/>cluster actual state]
-    ES[Evidence store<br/>provas imutáveis]
+    ES[Evidence store<br/>immutable proof]
   end
 
   subgraph C[DR CONTROL PLANE]
@@ -74,33 +74,33 @@ flowchart LR
   class D,N,X,P,O,V core;
 ```
 
-## Do inventário à recuperação
+## From inventory to recovery
 
-1. **Descobrir:** ler apenas os repositórios autorizados, assets GCP e objetos Kubernetes.
-2. **Correlacionar:** ligar serviço, owner, código, módulo Terraform, projeto, cluster, workload, banco e backup.
-3. **Avaliar:** comparar RTO/RPO, freshness, drift, dependências, controles e último teste.
-4. **Planejar:** construir uma DAG de recuperação, congelada em revisões imutáveis.
-5. **Executar:** aplicar fases idempotentes com approvals, guardrails, timeout e health gates.
-6. **Provar:** produzir evidência assinada fora do failure domain recuperado.
+1. **Discover:** read only authorized repositories, GCP assets, and Kubernetes objects.
+2. **Correlate:** connect the service, owner, code, Terraform module, project, cluster, workload, database, and backup.
+3. **Assess:** compare RTO/RPO, freshness, drift, dependencies, controls, and the latest test.
+4. **Plan:** build a recovery DAG frozen at immutable revisions.
+5. **Execute:** apply idempotent phases with approvals, guardrails, timeouts, and health gates.
+6. **Prove:** produce signed evidence outside the recovered failure domain.
 
-!!! info "Estado atual"
-    O repositório contém pipelines de mock sem credenciais ou mutações externas. Elas existem para validar contratos, ordem, métricas, guardrails e formato de evidência antes da implementação dos adapters reais.
+!!! info "Current status"
+    The repository contains mock pipelines with no credentials or external mutations. They validate contracts, ordering, metrics, guardrails, and the evidence format before real adapters are implemented.
 
-## Para quem é
+## Who it is for
 
-- lideranças que precisam demonstrar continuidade de serviços;
-- equipes de plataforma responsáveis por GCP, GKE, Terraform e GitOps;
-- SREs que precisam testar runbooks repetidamente;
-- risco, auditoria e compliance que precisam de evidência rastreável;
-- application owners que precisam conhecer dependências e readiness.
+- leaders who need to demonstrate service continuity;
+- platform teams responsible for GCP, GKE, Terraform, and GitOps;
+- SREs who need to test runbooks repeatedly;
+- risk, audit, and compliance teams that need traceable evidence;
+- application owners who need visibility into dependencies and readiness.
 
-## Explore por objetivo
+## Explore by goal
 
-| Quero entender… | Próxima leitura |
+| I want to understand… | Read next |
 | --- | --- |
-| o posicionamento e os limites do produto | [Visão de produto](product/overview.md) |
-| por que o GitHub não contém toda a verdade | [Federated Source of Truth](architecture/federated-source-of-truth.md) |
-| como o inventário vira dependency graph | [Inventário e dependências](architecture/inventory.md) |
-| como CRDs e Operator participam da recuperação | [CRDs e Operator](kubernetes/crds-and-operator.md) |
-| como as pipelines simulam cenários sem risco | [Pipelines](operations/pipelines.md) |
-| como RTO/RPO são medidos e provados | [Evidências](operations/evidence.md) |
+| product positioning and boundaries | [Product overview](product/overview.md) |
+| why GitHub does not contain the whole truth | [Federated Source of Truth](architecture/federated-source-of-truth.md) |
+| how inventory becomes a dependency graph | [Inventory and dependencies](architecture/inventory.md) |
+| how CRDs and the Operator participate in recovery | [CRDs and Operator](kubernetes/crds-and-operator.md) |
+| how pipelines simulate scenarios without risk | [Pipelines](operations/pipelines.md) |
+| how RTO/RPO are measured and proven | [Evidence](operations/evidence.md) |

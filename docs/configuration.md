@@ -1,30 +1,30 @@
-# Plano de configuração
+# Configuration plan
 
-## Decisão
+## Decision
 
-Use um documento YAML versionado como contrato principal, validado por JSON Schema. Variáveis de ambiente servem apenas ao bootstrap do processo e a overrides emergenciais de uma execução; valores secretos pertencem a um secret manager.
+Use a versioned YAML document as the primary contract, validated by JSON Schema. Environment variables serve only to bootstrap the process and provide emergency overrides for a run; secret values belong in a secret manager.
 
-Uma configuração somente por variáveis parece simples, mas se torna difícil de validar e auditar quando há múltiplos repositórios, projetos, fases e feature toggles. YAML mantém as relações explícitas; JSON Schema fornece validação e permite rejeitar planos inválidos antes de qualquer execução.
+An environment-variable-only configuration looks simple, but becomes difficult to validate and audit across multiple repositories, projects, phases, and feature toggles. YAML keeps relationships explicit; JSON Schema provides validation and allows invalid plans to be rejected before execution.
 
-O `dr.config.yaml` é o contrato global do Disaster Recovery Control Plane, mesmo usando a convenção `apiVersion`/`kind`. Ele não se torna automaticamente um objeto Kubernetes. O control plane valida e congela esse plano, então materializa apenas o recorte Kubernetes como `DisasterRecoveryPlan`, `RecoveryTarget` e `RecoveryRun` depois que as CRDs correspondentes estiverem instaladas no API server.
+`dr.config.yaml` is the global Disaster Recovery Control Plane contract, even though it uses the `apiVersion`/`kind` convention. It does not automatically become a Kubernetes object. The control plane validates and freezes this plan, then materializes only the Kubernetes portion as `DisasterRecoveryPlan`, `RecoveryTarget`, and `RecoveryRun` after the corresponding CRDs are installed on the API server.
 
-## Camadas de configuração
+## Configuration layers
 
-1. **Defaults internos:** valores seguros; capabilities mutáveis começam desabilitadas.
-2. **Plano no repositório:** `dr.config.yaml`, revisado como infrastructure code.
-3. **Política da instalação:** allowlists e limites máximos da organização.
-4. **Overrides de runtime:** conjunto pequeno, válido para uma execução.
-5. **Resolução de secrets:** valores buscados com workload identity, nunca persistidos ou impressos.
+1. **Internal defaults:** safe values; mutating capabilities start disabled.
+2. **Repository plan:** `dr.config.yaml`, reviewed as infrastructure code.
+3. **Installation policy:** allowlists and organizational ceilings.
+4. **Runtime overrides:** a small set, valid for one run.
+5. **Secret resolution:** values fetched through workload identity, never persisted or printed.
 
-A policy da instalação é um teto: um repositório não habilita capability proibida pela organização.
+The installation policy is a ceiling: a repository cannot enable a capability prohibited by the organization.
 
-## Perfis de IA
+## AI profiles
 
-`spec.ai` mantém provider, tier, modelo exato, reasoning level e task type separados. A configuração começa com `enabled: false` e `mode: advisory`. A matriz e as regras de tradução estão em [AI providers](architecture/ai-providers.md).
+`spec.ai` keeps the provider, tier, exact model, reasoning level, and task type separate. Configuration starts with `enabled: false` and `mode: advisory`. The matrix and translation rules are documented in [AI providers](architecture/ai-providers.md).
 
-Model IDs não são secrets; credenciais são resolvidas em runtime. Terraform state, kubeconfig, tokens e secrets são proibidos no prompt. O control plane registra apenas input redigido, output estruturado, modelo efetivo, métricas e digests.
+Model IDs are not secrets; credentials are resolved at runtime. Terraform state, kubeconfig files, tokens, and secrets are prohibited in prompts. The control plane records only redacted input, structured output, the effective model, metrics, and digests.
 
-## Variáveis permitidas
+## Allowed variables
 
 | Variable | Purpose | Secret |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Do not create environment variables for every YAML field. Do not place GCP servi
 
 ## Feature toggles
 
-Feature toggles controlam code paths, não autorização. Cada operação exige:
+Feature toggles control code paths, not authorization. Each operation requires:
 
 1. enabled in the repository plan;
 2. permitted by the GitHub App installation policy;
@@ -50,7 +50,7 @@ Feature toggles controlam code paths, não autorização. Cada operação exige:
 
 Unknown toggles must fail schema validation. New toggles should default to `false` and document their required permissions.
 
-## Contrato do IAM snapshot
+## IAM snapshot contract
 
 An IAM snapshot should contain normalized declarative data and recovery metadata:
 
@@ -63,7 +63,7 @@ An IAM snapshot should contain normalized declarative data and recovery metadata
 
 The vault path in configuration is a reference, not a secret. Snapshot reads should be limited to the recovery workload identity. Snapshot writes should use a separate backup identity where practical, preventing a compromised recovery process from silently replacing trusted backups.
 
-## Validação e lifecycle
+## Validation and lifecycle
 
 - Validate syntax and schema on every pull request.
 - Resolve repositories to immutable commit SHAs for each recovery run.
@@ -72,7 +72,7 @@ The vault path in configuration is a reference, not a secret. Snapshot reads sho
 - Sign evidence and retain it independently from the infrastructure being recovered.
 - Introduce scheduled execution only after cleanup, quotas, budget alerts and kill-switch behavior are tested manually.
 
-## Ordem de avaliação dos guardrails
+## Guardrail evaluation order
 
 1. Validate the configuration schema and installation policy ceiling.
 2. Check the global kill switch before requesting workload identity.

@@ -9,7 +9,7 @@
         <mxCell id="title" value="DISASTER RECOVERY CONTROL PLANE — FEDERATED SOURCE OF TRUTH" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=26;fontStyle=1;fontColor=#1d1d1b;" vertex="1" parent="1">
           <mxGeometry x="40" y="20" width="1500" height="40" as="geometry"/>
         </mxCell>
-        <mxCell id="subtitle" value="Cada sistema permanece autoritativo no seu domínio; o control plane descobre, correlaciona, governa e orquestra." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#666666;" vertex="1" parent="1">
+        <mxCell id="subtitle" value="Each system remains authoritative in its domain; the control plane discovers, correlates, governs, and orchestrates." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="40" y="60" width="1500" height="30" as="geometry"/>
         </mxCell>
 

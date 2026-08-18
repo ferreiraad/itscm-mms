@@ -1,19 +1,19 @@
-# Visão do produto
+# Product overview
 
-## Definição
+## Definition
 
-O Disaster Recovery Control Plane é uma plataforma de **Continuous Disaster Recovery Readiness**. Seu resultado principal não é apenas executar restore: é informar, com dados atuais, se cada serviço está recuperável e quais riscos impedem o cumprimento de RTO e RPO.
+The Disaster Recovery Control Plane is a **Continuous Disaster Recovery Readiness** platform. Its primary outcome is not merely to perform restoration: it uses current data to show whether each service is recoverable and which risks prevent it from meeting RTO and RPO.
 
-## Escopo funcional
+## Functional scope
 
 ```joint
 flowchart TB
-  E[Experience<br/>portal, API, CLI e GitHub App]
-  G[Governance<br/>serviços, owners, tiers, RTO e RPO]
-  C[Control plane<br/>inventory, graph, policy e orchestration]
-  A[Adapters<br/>GitHub, Terraform, GCP, Kubernetes e FluxCD]
-  R[Recovery targets<br/>foundation, data, cluster e workloads]
-  P[Proof<br/>metrics, logs, artifacts e evidence]
+  E[Experience<br/>portal, API, CLI, and GitHub App]
+  G[Governance<br/>services, owners, tiers, RTO, and RPO]
+  C[Control plane<br/>inventory, graph, policy, and orchestration]
+  A[Adapters<br/>GitHub, Terraform, GCP, Kubernetes, and FluxCD]
+  R[Recovery targets<br/>foundation, data, cluster, and workloads]
+  P[Proof<br/>metrics, logs, artifacts, and evidence]
 
   E --> G --> C --> A --> R --> P
 
@@ -29,31 +29,31 @@ flowchart TB
   class P proof;
 ```
 
-## O que entra do ITSM/ITSCM
+## ITSM/ITSCM scope
 
-O produto usa práticas de continuidade de serviço, sem tentar substituir uma suíte completa de ITSM.
+The product uses service-continuity practices without attempting to replace a complete ITSM suite.
 
-| Incluído | Fora do núcleo |
+| Included | Outside the core |
 | --- | --- |
-| catálogo mínimo de serviços e owners | service desk completo |
-| criticidade, impacto e recovery tier | gestão genérica de tickets |
-| dependency mapping | CMDB universal da empresa |
-| RTO, RPO e recovery plans | todos os processos ITIL |
-| exercícios, resultados e exceções | change management completo |
-| readiness, evidência e auditoria | gestão financeira de TI |
+| minimum service and owner catalog | complete service desk |
+| criticality, impact, and recovery tier | general ticket management |
+| dependency mapping | enterprise-wide CMDB |
+| RTO, RPO, and recovery plans | every ITIL process |
+| exercises, outcomes, and exceptions | complete change management |
+| readiness, evidence, and auditing | IT financial management |
 
-Integrações futuras podem abrir incidentes, registrar changes e sincronizar atributos de CMDB, mantendo ownership claro por campo.
+Future integrations may open incidents, record changes, and synchronize CMDB attributes while maintaining clear ownership for each field.
 
-## Princípios
+## Principles
 
-1. **Federado:** cada domínio mantém sua fonte autoritativa.
-2. **Fora do failure domain:** o orquestrador sobrevive ao ambiente recuperado.
-3. **Read-only antes de mutate:** discovery e planning antecedem tokens privilegiados.
-4. **Fail closed:** ausência de evidência, policy ou identidade bloqueia execução.
-5. **Idempotente:** repetir uma fase produz o mesmo estado desejado.
-6. **Evidence-first:** cada decisão e transição é explicável depois do incidente.
-7. **Extensível:** providers e engines entram por contratos de adapter versionados.
+1. **Federated:** each domain maintains its authoritative source.
+2. **Outside the failure domain:** the orchestrator survives the recovered environment.
+3. **Read-only before mutation:** discovery and planning precede privileged tokens.
+4. **Fail closed:** missing evidence, policy, or identity blocks execution.
+5. **Idempotent:** repeating a phase produces the same desired state.
+6. **Evidence first:** every decision and transition remains explainable after an incident.
+7. **Extensible:** providers and engines integrate through versioned adapter contracts.
 
-## Experiência desejada
+## Intended experience
 
-Um usuário instala o GitHub App, autoriza repositórios e conecta uma organização/projetos GCP por workload identity. O produto propõe um inventário, solicita confirmação de ownership e dependências, calcula gaps e recomenda o primeiro exercício seguro. Nenhuma recuperação real é habilitada implicitamente.
+A user installs the GitHub App, authorizes repositories, and connects a GCP organization or projects through workload identity. The product proposes an inventory, requests confirmation of ownership and dependencies, calculates gaps, and recommends the first safe exercise. Real recovery is never enabled implicitly.

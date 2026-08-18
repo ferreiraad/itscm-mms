@@ -7,7 +7,7 @@ edit_uri: edit/develop/docs/
 
 theme:
   name: material
-  language: pt-BR
+  language: en
   custom_dir: docs/overrides
   logo: assets/logo.svg
   favicon: assets/favicon.svg
@@ -21,14 +21,14 @@ theme:
       accent: custom
       toggle:
         icon: material/weather-night
-        name: Usar tema escuro
+        name: Use dark theme
     - media: "(prefers-color-scheme: dark)"
       scheme: dr-dark
       primary: custom
       accent: custom
       toggle:
         icon: material/weather-sunny
-        name: Usar tema claro
+        name: Use light theme
   features:
     - announce.dismiss
     - content.code.annotate
@@ -49,25 +49,25 @@ theme:
     - toc.follow
 
 nav:
-  - Visão geral:
-      - Início: index.md
-      - Produto: product/overview.md
-      - Terminologia: product/glossary.md
-  - Arquitetura:
+  - Overview:
+      - Home: index.md
+      - Product: product/overview.md
+      - Glossary: product/glossary.md
+  - Architecture:
       - Control plane: architecture/control-plane.md
       - Federated Source of Truth: architecture/federated-source-of-truth.md
-      - Inventário e dependências: architecture/inventory.md
+      - Inventory and dependencies: architecture/inventory.md
       - AI providers: architecture/ai-providers.md
-      - Segurança: architecture/security.md
+      - Security: architecture/security.md
   - Kubernetes:
-      - CRDs e Operator: kubernetes/crds-and-operator.md
-  - Operações:
-      - Pipelines de simulação: operations/pipelines.md
-      - RTO, RPO e evidências: operations/evidence.md
-      - Configuração: configuration.md
-  - Evolução:
+      - CRDs and Operator: kubernetes/crds-and-operator.md
+  - Operations:
+      - Simulation pipelines: operations/pipelines.md
+      - RTO, RPO, and evidence: operations/evidence.md
+      - Configuration: configuration.md
+  - Evolution:
       - Roadmap: roadmap.md
-      - Sobre o projeto: about.md
+      - About the project: about.md
 
 markdown_extensions:
   - abbr
@@ -99,7 +99,6 @@ markdown_extensions:
 plugins:
   - search:
       lang:
-        - pt
         - en
   - minify:
       minify_html: true
@@ -117,8 +116,8 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/ferreiraad/itscm-mms
-      name: Repositório no GitHub
+      name: GitHub repository
   status:
-    simulation: Simulação segura
+    simulation: Safe simulation
 
-copyright: Documentação do Disaster Recovery Control Plane
+copyright: Disaster Recovery Control Plane documentation

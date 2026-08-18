@@ -2,33 +2,33 @@
 
 [![DR simulation](https://github.com/ferreiraad/itscm-mms/actions/workflows/disaster-recovery-simulation.yml/badge.svg)](https://github.com/ferreiraad/itscm-mms/actions/workflows/disaster-recovery-simulation.yml)
 [![Documentation](https://img.shields.io/badge/docs-MkDocs-526CFE)](docs/index.md)
-[![Status](https://img.shields.io/badge/status-safe%20simulation-0B7285)](#estado-do-projeto)
+[![Status](https://img.shields.io/badge/status-safe%20simulation-0B7285)](#project-status)
 
-**Disaster Recovery Control Plane** para descobrir dependências, avaliar continuamente a capacidade de recuperação e orquestrar Disaster Recovery em GitHub, Terraform, Google Cloud e Kubernetes.
+**Disaster Recovery Control Plane** discovers dependencies, continuously assesses recoverability, and orchestrates Disaster Recovery across GitHub, Terraform, Google Cloud, and Kubernetes.
 
-O produto aplica um **Federated Source of Truth (FSoT)**: cada sistema continua autoritativo no seu domínio; o control plane descobre, normaliza, correlaciona e reconcilia essas fontes em uma visão única de readiness, RTO, RPO, planos, execuções e evidências.
+The product applies a **Federated Source of Truth (FSoT)**: each system remains authoritative in its domain, while the control plane discovers, normalizes, correlates, and reconciles those sources into a unified view of readiness, RTO, RPO, plans, runs, and evidence.
 
-## O problema que resolve
+## The problem it solves
 
-Planos de DR costumam estar separados da infraestrutura real. Repositórios descrevem intenção, APIs mostram o estado observado, backups vivem em outro domínio e evidências de teste ficam dispersas. O resultado é uma pergunta difícil de responder: **este serviço pode ser recuperado agora, dentro do RTO e RPO acordados?**
+DR plans are often disconnected from the actual infrastructure. Repositories describe intent, APIs expose observed state, backups live in another domain, and test evidence is scattered. The result is a difficult question to answer: **can this service be recovered now, within the agreed RTO and RPO?**
 
-O Disaster Recovery Control Plane conecta essas informações sem substituir suas fontes originais:
+The Disaster Recovery Control Plane connects this information without replacing its original sources:
 
-| Domínio | Fonte autoritativa | Responsabilidade do control plane |
+| Domain | Authoritative source | Control plane responsibility |
 | --- | --- | --- |
-| Política e plano de DR | repositório DR | validar, versionar e aprovar |
-| Infraestrutura desejada | repositório Terraform | correlacionar módulos, planos e revisões |
-| Estado Terraform | backend remoto | verificar disponibilidade, lineage e drift |
-| Estado desejado Kubernetes | repositório GitOps | resolver a revisão imutável de recuperação |
-| Estado real de cloud | APIs GCP / Cloud Asset Inventory | descobrir assets e relações |
-| Estado real Kubernetes | Kubernetes API | reconciliar CRDs, workloads e saúde |
-| Segredos | Secret Manager + KMS | guardar apenas referências e usar identidade efêmera |
-| Evidências | storage externo e imutável | assinar, reter e consultar |
-| Índice operacional | PostgreSQL | materializar inventário, grafo, runs e métricas |
+| DR policy and plan | DR repository | validate, version, and approve |
+| Desired infrastructure | Terraform repository | correlate modules, plans, and revisions |
+| Terraform state | remote backend | verify availability, lineage, and drift |
+| Kubernetes desired state | GitOps repository | resolve the immutable recovery revision |
+| Actual cloud state | GCP APIs / Cloud Asset Inventory | discover assets and relationships |
+| Actual Kubernetes state | Kubernetes API | reconcile CRDs, workloads, and health |
+| Secrets | Secret Manager + KMS | store references only and use ephemeral identity |
+| Evidence | external immutable storage | sign, retain, and query |
+| Operational index | PostgreSQL | materialize inventory, graph, runs, and metrics |
 
-## Arquitetura em uma frase
+## Architecture in one sentence
 
-O **control plane externo ao cluster recuperável** coordena discovery, inventário, políticas e recovery; o **Operator dentro do Kubernetes** reconcilia somente recursos Kubernetes por meio de CRDs.
+The **control plane outside the recoverable cluster** coordinates discovery, inventory, policies, and recovery; the **Operator inside Kubernetes** reconciles only Kubernetes resources through CRDs.
 
 ```text
 Federated Sources          DR Control Plane              Recovery targets
@@ -37,49 +37,49 @@ GCP / Kubernetes API ───►  Policy + ITSCM         ───►  Terrafor
 Vault / Evidence      ───►  Orchestrate + Prove   ───►  GKE + DR Operator
 ```
 
-Essa separação evita o paradoxo de hospedar o cérebro da recuperação dentro do cluster que ele precisa reconstruir.
+This separation avoids the paradox of hosting the recovery brain inside the cluster it must rebuild.
 
-## Capacidades do produto
+## Product capabilities
 
-- onboarding por GitHub App com repositórios explicitamente autorizados;
-- inventário de serviços, owners, ambientes, assets e dependências;
-- mapeamento de criticidade, RTO, RPO, recovery tier e plano por serviço;
-- discovery GCP-first por APIs e Cloud Asset Inventory;
-- detecção read-only de drift Terraform e correlação com o backend remoto;
-- integração GitOps para restaurar FluxCD e workloads em revisão imutável;
-- CRDs para planos, targets e execuções Kubernetes;
-- Operator Kubernetes com control loops idempotentes e status observável;
-- simulações isoladas com guardrails, health gates e cleanup obrigatório;
-- evidências estruturadas de cada fase e score de recovery readiness;
-- arquitetura de adapters preparada para AWS, Azure e outros engines GitOps.
-- AI providers configuráveis para Codex Cloud e Gemini, com tiers, reasoning level, tipos de tarefa, redaction e revisão humana.
+- GitHub App onboarding with explicitly authorized repositories;
+- inventory of services, owners, environments, assets, and dependencies;
+- mapping of criticality, RTO, RPO, recovery tier, and plan per service;
+- GCP-first discovery through APIs and Cloud Asset Inventory;
+- read-only Terraform drift detection and remote backend correlation;
+- GitOps integration to restore FluxCD and workloads at an immutable revision;
+- CRDs for Kubernetes plans, targets, and runs;
+- Kubernetes Operator with idempotent control loops and observable status;
+- isolated simulations with guardrails, health gates, and mandatory cleanup;
+- structured evidence for each phase and a recovery-readiness score;
+- adapter architecture ready for AWS, Azure, and other GitOps engines;
+- configurable AI providers for Codex Cloud and Gemini, with tiers, reasoning levels, task types, redaction, and human review.
 
-## Fluxo de recuperação
+## Recovery flow
 
 ```text
 preflight → foundation → IAM → Terraform → database → GKE
           → Operator/CRDs → FluxCD → workloads → validation → evidence
 ```
 
-Cada transição depende de um health gate. Falha, timeout, violação de policy ou kill switch interrompe novas mutações; cleanup e coleta de evidência continuam.
+Each transition depends on a health gate. A failure, timeout, policy violation, or kill switch stops new mutations; cleanup and evidence collection continue.
 
-## Estado do projeto
+## Project status
 
-O repositório é um **scaffold de arquitetura e simulação segura**. As pipelines atuais:
+The repository is an **architecture and safe-simulation scaffold**. The current pipelines:
 
-- são executadas apenas manualmente com confirmação literal `SIMULATE`;
-- mantêm `contents: read` e não solicitam token OIDC de cloud;
-- validam targets descartáveis, RPO e caminhos recebidos;
-- executam um motor de mock determinístico por fases;
-- produzem evidência JSON e Job Summary;
-- simulam seleção de provider/modelo de IA sem ler credenciais ou chamar APIs;
-- não autenticam na GCP, não executam Terraform e não alteram Kubernetes.
+- run only through manual dispatch with the literal confirmation `SIMULATE`;
+- retain `contents: read` and do not request a cloud OIDC token;
+- validate disposable targets, RPO, and supplied paths;
+- run a deterministic phase-based mock engine;
+- produce JSON evidence and a Job Summary;
+- simulate AI provider/model selection without reading credentials or calling APIs;
+- do not authenticate to GCP, run Terraform, or modify Kubernetes.
 
-Isso permite evoluir contratos, guardrails e observabilidade antes de habilitar operações reais.
+This makes it possible to evolve contracts, guardrails, and observability before enabling real operations.
 
-## Executar localmente
+## Run locally
 
-O runtime está fixado em **Node.js 26.6.0**.
+The runtime is pinned to **Node.js 26.6.0**.
 
 ```bash
 nvm install
@@ -88,7 +88,7 @@ node --run check:runtime
 node --run test:disaster-recovery
 ```
 
-Para simular localmente sem acesso externo:
+To simulate locally without external access:
 
 ```bash
 DR_CONFIRMATION=SIMULATE \
@@ -98,46 +98,46 @@ DR_TERRAFORM_SCENARIO=resource-deleted \
 node scripts/simulate-recovery.mjs
 ```
 
-## Documentação para clientes
+## Customer documentation
 
-O portal MkDocs contém visão executiva, diagramas, arquitetura, modelo federado, inventário, ITSCM, segurança, CRDs/Operator, pipelines e roadmap.
+The MkDocs portal contains an executive overview, diagrams, architecture, the federated model, inventory, ITSCM, security, CRDs/Operator, pipelines, and roadmap.
 
 ```bash
 ./scripts/serve-docs.sh
 ```
 
-O script cria/reutiliza `.venv-docs`, instala as versões travadas de MkDocs e inicia o servidor. Argumentos adicionais são encaminhados ao `mkdocs serve`.
+The script creates or reuses `.venv-docs`, installs the pinned MkDocs versions, and starts the server. Additional arguments are forwarded to `mkdocs serve`.
 
-Abra `http://127.0.0.1:8000`. O menu lateral possui seções recolhíveis e um botão burger persistente também em desktop.
+Open `http://127.0.0.1:8000`. The sidebar has collapsible sections and a persistent menu button on desktop as well.
 
-- [Início da documentação](docs/index.md)
-- [Arquitetura do control plane](docs/architecture/control-plane.md)
-- [XML editável do draw.io](docs/assets/diagrams/control-plane.drawio.xml)
-- [CRDs e Operator](docs/kubernetes/crds-and-operator.md)
-- [Pipelines de simulação](docs/operations/pipelines.md)
-- [Plano de configuração](config/dr.config.example.yaml)
+- [Documentation home](docs/index.md)
+- [Control plane architecture](docs/architecture/control-plane.md)
+- [Editable draw.io XML](docs/assets/diagrams/control-plane.drawio.xml)
+- [CRDs and Operator](docs/kubernetes/crds-and-operator.md)
+- [Simulation pipelines](docs/operations/pipelines.md)
+- [Configuration plan](config/dr.config.example.yaml)
 
-## Guardrails essenciais
+## Essential guardrails
 
-- identidade efêmera via GitHub OIDC e Workload Identity Federation;
-- nenhuma chave privada em snapshots, repositórios ou evidências;
-- targets reais sujeitos a approval environment e política organizacional;
-- fonte imutável, allowlist, labels descartáveis e limites de custo/mudança;
-- restauração de banco sempre em nova instância;
-- control plane e evidence store fora do failure domain recuperado;
-- feature flag nunca substitui autorização ou policy;
-- toda mutação deve ser idempotente, auditável e interrompível.
+- ephemeral identity through GitHub OIDC and Workload Identity Federation;
+- no private keys in snapshots, repositories, or evidence;
+- real targets subject to an approval environment and organizational policy;
+- immutable source, allowlist, disposable labels, and cost/change limits;
+- database restoration always targets a new instance;
+- control plane and evidence store outside the recovered failure domain;
+- a feature flag never replaces authorization or policy;
+- every mutation must be idempotent, auditable, and interruptible.
 
-## Próximos marcos
+## Next milestones
 
-1. GitHub App, onboarding e política de instalação.
-2. Inventory API e PostgreSQL com grafo de dependências.
-3. Discovery adapters para GitHub, Terraform, GCP e Kubernetes.
-4. CRDs `DisasterRecoveryPlan`, `RecoveryTarget` e `RecoveryRun`.
-5. Operator Kubernetes e orchestrator externo com filas duráveis.
-6. Simulações em projeto descartável e evidence store imutável.
-7. Recovery real com aprovação, break-glass e auditoria.
+1. GitHub App, onboarding, and installation policy.
+2. Inventory API and PostgreSQL dependency graph.
+3. Discovery adapters for GitHub, Terraform, GCP, and Kubernetes.
+4. `DisasterRecoveryPlan`, `RecoveryTarget`, and `RecoveryRun` CRDs.
+5. Kubernetes Operator and external orchestrator with durable queues.
+6. Simulations in a disposable project and an immutable evidence store.
+7. Real recovery with approval, break-glass access, and auditing.
 
-## Contribuição
+## Contributing
 
-Mudanças com operação real devem documentar threat model, permissões mínimas, idempotência, rollback, kill switch, evidências esperadas e plano de teste em ambiente descartável.
+Changes that introduce real operations must document the threat model, minimum permissions, idempotency, rollback, kill switch, expected evidence, and a test plan for a disposable environment.

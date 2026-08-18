@@ -1,8 +1,8 @@
-# CRDs e Operator Kubernetes
+# CRDs and Kubernetes Operator
 
-## Papel na arquitetura
+## Role in the architecture
 
-O Operator é o especialista Kubernetes do produto. Ele roda um control loop dentro de cada cluster gerenciado e reconcilia Custom Resources. O orchestrator externo cria ou acompanha esses recursos, mas permanece responsável pela DAG global que inclui GCP, Terraform, IAM e bancos.
+The Operator is the product's Kubernetes specialist. It runs a control loop inside each managed cluster and reconciles Custom Resources. The external orchestrator creates or monitors those resources, but remains responsible for the global DAG that includes GCP, Terraform, IAM, and databases.
 
 ```joint
 flowchart LR
@@ -36,20 +36,20 @@ flowchart LR
   class OP,FLUX,WORK runtime;
 ```
 
-!!! danger "Limite arquitetural"
-    Se o cluster desaparecer, Operator, Flux e CRDs desaparecem com ele. O control plane externo primeiro recupera foundation e GKE; somente depois reinstala o Operator e recria os Custom Resources a partir do execution plan congelado.
+!!! danger "Architectural boundary"
+    If the cluster disappears, the Operator, Flux, and CRDs disappear with it. The external control plane first recovers the foundation and GKE; only then does it reinstall the Operator and recreate the Custom Resources from the frozen execution plan.
 
-## API group e versionamento
+## API group and versioning
 
-O API group neutro proposto é `recovery.controlplane.io`. O primeiro contrato pode usar `v1alpha1`; produção exige conversion strategy e política de compatibilidade antes de promover para `v1beta1`/`v1`.
+The proposed provider-neutral API group is `recovery.controlplane.io`. The first contract may use `v1alpha1`; production requires a conversion strategy and compatibility policy before promotion to `v1beta1`/`v1`.
 
-| CRD | Escopo | Fonte | Objetivo |
+| CRD | Scope | Source | Purpose |
 | --- | --- | --- | --- |
-| `DisasterRecoveryPlan` | Namespaced | materializado do plano global | desired state Kubernetes, objetivos e fases permitidas |
-| `RecoveryTarget` | Namespaced | discovery + confirmação | cluster/namespace alvo, constraints e referências |
-| `RecoveryRun` | Namespaced | orchestrator externo | uma execução imutável, seu approval e estado |
+| `DisasterRecoveryPlan` | Namespaced | materialized from the global plan | Kubernetes desired state, objectives, and allowed phases |
+| `RecoveryTarget` | Namespaced | discovery + confirmation | target cluster/namespace, constraints, and references |
+| `RecoveryRun` | Namespaced | external orchestrator | an immutable run, its approval, and status |
 
-Evite CRDs cluster-scoped no MVP. Um namespace de management dedicado reduz blast radius e simplifica RBAC multi-tenant.
+Avoid cluster-scoped CRDs in the MVP. A dedicated management namespace reduces the blast radius and simplifies multi-tenant RBAC.
 
 ## DisasterRecoveryPlan
 
@@ -82,13 +82,13 @@ status:
   conditions: []
 ```
 
-Regras:
+Rules:
 
-- `revision` é SHA imutável, nunca branch durante uma run;
-- `spec` descreve intenção; controllers nunca escrevem em `spec`;
-- `status.observedGeneration` demonstra qual geração foi processada;
-- referências a secrets usam `SecretKeySelector`, nunca valor inline;
-- validação CEL impede combinações perigosas ainda no API server.
+- `revision` is an immutable SHA, never a branch during a run;
+- `spec` describes intent; controllers never write to `spec`;
+- `status.observedGeneration` shows which generation was processed;
+- secret references use `SecretKeySelector`, never an inline value;
+- CEL validation prevents dangerous combinations at the API server.
 
 ## RecoveryTarget
 
@@ -117,7 +117,7 @@ status:
   conditions: []
 ```
 
-O Operator confirma que UID, projeto, cluster e labels continuam correspondendo ao target antes de cada ação. Nome igual não é prova de identidade.
+Before each action, the Operator confirms that the UID, project, cluster, and labels still match the target. An identical name is not proof of identity.
 
 ## RecoveryRun
 
@@ -150,7 +150,7 @@ status:
   conditions: []
 ```
 
-Depois da criação, campos operacionais de `RecoveryRun.spec` devem ser imutáveis por CEL/admission. Cancelamento usa um campo explícito (`spec.cancel: true`) ou subresource/API do control plane, nunca edição arbitrária do plano executado.
+After creation, operational fields in `RecoveryRun.spec` must be immutable through CEL/admission. Cancellation uses an explicit field (`spec.cancel: true`) or a control-plane subresource/API, never arbitrary editing of the executed plan.
 
 ## Control loop
 
@@ -181,58 +181,58 @@ flowchart TD
   class S,R,F record;
 ```
 
-### Requisitos do reconciler
+### Reconciler requirements
 
-- processar pelo resource version mais recente;
-- usar lease/idempotency key contra execução duplicada;
-- não manter estado essencial apenas em memória;
-- aplicar server-side apply com field manager próprio;
-- limitar concurrency por tenant, cluster e failure domain;
-- retry somente de erros transitórios, com backoff e jitter;
-- classificar erros permanentes em `Degraded=True`;
-- observar `generation`, não loops provocados apenas por `status`;
-- respeitar deadline global e timeout por health gate;
-- verificar kill switch antes de qualquer etapa mutável.
+- process the latest resource version;
+- use a lease/idempotency key to prevent duplicate execution;
+- do not keep essential state only in memory;
+- use server-side apply with a dedicated field manager;
+- limit concurrency by tenant, cluster, and failure domain;
+- retry only transient errors, with backoff and jitter;
+- classify permanent errors as `Degraded=True`;
+- observe `generation`, not loops caused only by `status`;
+- respect the global deadline and per-health-gate timeout;
+- check the kill switch before every mutating step.
 
-## Conditions e fases
+## Conditions and phases
 
-Use conditions padronizadas e independentes:
+Use standardized, independent conditions:
 
-| Type | Significado |
+| Type | Meaning |
 | --- | --- |
-| `Accepted` | schema, referências e policy são válidos |
-| `TargetVerified` | identidade e guardrails do target foram confirmados |
-| `Progressing` | há uma ação em curso |
-| `Ready` | todos os health gates solicitados passaram |
-| `Degraded` | erro permanente ou objetivo não atingido |
-| `EvidencePublished` | referências e digests foram persistidos externamente |
+| `Accepted` | schema, references, and policy are valid |
+| `TargetVerified` | target identity and guardrails were confirmed |
+| `Progressing` | an action is in progress |
+| `Ready` | all requested health gates passed |
+| `Degraded` | permanent error or unmet objective |
+| `EvidencePublished` | references and digests were persisted externally |
 
-Cada condition inclui `status`, `reason`, `message`, `observedGeneration` e `lastTransitionTime`. Mensagens não podem conter tokens, payloads de secrets ou kubeconfig.
+Each condition includes `status`, `reason`, `message`, `observedGeneration`, and `lastTransitionTime`. Messages must not contain tokens, secret payloads, or kubeconfig data.
 
 ## Finalizers
 
-Um finalizer `recovery.controlplane.io/run-protection` existe somente quando há trabalho assíncrono que precisa terminar antes da remoção:
+The `recovery.controlplane.io/run-protection` finalizer exists only when asynchronous work must finish before removal:
 
-1. bloquear novas etapas;
-2. revogar credenciais/leases temporários;
-3. executar cleanup permitido pelo execution plan;
-4. publicar o último status/evidence reference;
-5. remover o finalizer.
+1. block new steps;
+2. revoke temporary credentials/leases;
+3. execute cleanup allowed by the execution plan;
+4. publish the latest status/evidence reference;
+5. remove the finalizer.
 
-Finalizer não pode ficar preso indefinidamente. Deve haver deadline, reason visível e procedimento administrativo auditado. Recursos externos nunca são apagados apenas porque um Custom Resource foi removido, salvo política explícita e target descartável.
+A finalizer must not remain stuck indefinitely. There must be a deadline, visible reason, and audited administrative procedure. External resources are never deleted merely because a Custom Resource was removed, except under an explicit policy for a disposable target.
 
-## RBAC mínimo
+## Minimum RBAC
 
-O Operator não precisa de `cluster-admin`. Separe ServiceAccounts por controller/capability quando o blast radius justificar. O núcleo normalmente requer:
+The Operator does not need `cluster-admin`. Separate ServiceAccounts by controller/capability when justified by the blast radius. The core normally requires:
 
-- get/list/watch/patch em seus CRDs e `/status`;
-- get/create/update em Leases;
-- get/list/watch em workloads e objetos Flux necessários;
-- patch restrito aos namespaces allowlisted;
-- create em Events;
-- nenhuma leitura genérica de Secrets; somente nomes explicitamente referenciados.
+- get/list/watch/patch on its CRDs and `/status`;
+- get/create/update on Leases;
+- get/list/watch on required workloads and Flux objects;
+- patch restricted to allowlisted namespaces;
+- create on Events;
+- no generic Secret reads; only explicitly referenced names.
 
-## Instalação após perda do cluster
+## Installation after cluster loss
 
 ```joint
 sequenceDiagram
@@ -254,15 +254,15 @@ sequenceDiagram
   C->>K: read status and evidence references
 ```
 
-## Testes necessários
+## Required tests
 
-- envtest/unit tests para defaulting, validation e transitions;
-- idempotência com reconcile repetido;
-- perda de leader no meio de uma fase;
-- API throttling e watch reconnect;
-- target com mesmo nome e UID diferente;
-- Git revision ausente ou não assinada;
-- timeout e cancelamento durante Flux reconciliation;
-- finalizer com dependência externa indisponível;
-- proibição de secret leakage em status, logs e Events;
-- upgrade de CRD com objetos de versões anteriores.
+- envtest/unit tests for defaulting, validation, and transitions;
+- idempotency under repeated reconciliation;
+- leader loss in the middle of a phase;
+- API throttling and watch reconnection;
+- target with the same name and a different UID;
+- missing or unsigned Git revision;
+- timeout and cancellation during Flux reconciliation;
+- finalizer with an unavailable external dependency;
+- prevention of secret leakage in status, logs, and Events;
+- CRD upgrade with objects from earlier versions.

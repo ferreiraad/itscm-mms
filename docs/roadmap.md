@@ -1,6 +1,6 @@
 # Roadmap
 
-## Fases do produto
+## Product phases
 
 ```joint
 flowchart LR
@@ -21,24 +21,24 @@ flowchart LR
   class M3,M4,M5,M6 later;
 ```
 
-## Definition of done por marco
+## Definition of done by milestone
 
-| Marco | Resultado verificável |
+| Milestone | Verifiable outcome |
 | --- | --- |
-| M0 | schemas, documentação, pipelines seguras e evidência de mock testados |
-| M1 | instalação isolada por tenant, allowlist e inventário editável |
-| M2 | reconciliation periódica com provenance, freshness e drift |
-| M3 | CRDs versionadas, Operator idempotente, status e finalizers testados |
-| M4 | projeto GCP descartável criado, recuperado, validado e removido |
-| M5 | execução real protegida por approvals, WIF, policy e break-glass |
-| M6 | novos providers sem alteração do modelo central de domínio |
+| M0 | tested schemas, documentation, safe pipelines, and mock evidence |
+| M1 | tenant-isolated installation, allowlist, and editable inventory |
+| M2 | periodic reconciliation with provenance, freshness, and drift |
+| M3 | versioned CRDs, idempotent Operator, and tested status and finalizers |
+| M4 | disposable GCP project created, recovered, validated, and removed |
+| M5 | real execution protected by approvals, WIF, policy, and break-glass access |
+| M6 | new providers without changes to the central domain model |
 
-## Critérios para sair do modo mock
+## Criteria for leaving mock mode
 
-- threat model revisado;
-- isolamento e cleanup comprovados em falha parcial;
-- quotas, orçamento e kill switch testados;
-- permissões mínimas documentadas por fase;
-- evidence store fora do failure domain;
-- runbooks de incidente e rollback aprovados;
-- pelo menos três simulações consecutivas dentro do objetivo definido.
+- reviewed threat model;
+- proven isolation and cleanup during partial failure;
+- tested quotas, budget, and kill switch;
+- minimum permissions documented by phase;
+- evidence store outside the failure domain;
+- approved incident and rollback runbooks;
+- at least three consecutive simulations within the defined objective.

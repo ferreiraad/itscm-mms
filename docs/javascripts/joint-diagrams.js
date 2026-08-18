@@ -225,8 +225,8 @@
     const model = parse(source);
     const shell = document.createElement("figure");
     shell.className = "joint-diagram";
-    shell.setAttribute("aria-label", `Diagrama de arquitetura ${index + 1}`);
-    shell.innerHTML = `<div class="joint-diagram__toolbar"><span>Mapa interativo do sistema</span><div><button type="button" data-action="out" aria-label="Reduzir zoom">−</button><button type="button" data-action="fit" aria-label="Ajustar diagrama">Fit</button><button type="button" data-action="in" aria-label="Aumentar zoom">+</button></div></div><div class="joint-diagram__viewport"><div class="joint-diagram__paper"></div></div><figcaption class="joint-diagram__legend"><span style="color:var(--joint-blue)"><i></i>Etapa</span><span style="color:var(--joint-gold)"><i></i>Decisão</span><span style="color:var(--joint-cyan)"><i></i>Evidência</span><span style="color:var(--joint-red)"><i></i>Rejeição</span></figcaption>`;
+    shell.setAttribute("aria-label", `Architecture diagram ${index + 1}`);
+    shell.innerHTML = `<div class="joint-diagram__toolbar"><span>Interactive system map</span><div><button type="button" data-action="out" aria-label="Zoom out">−</button><button type="button" data-action="fit" aria-label="Fit diagram">Fit</button><button type="button" data-action="in" aria-label="Zoom in">+</button></div></div><div class="joint-diagram__viewport"><div class="joint-diagram__paper"></div></div><figcaption class="joint-diagram__legend"><span style="color:var(--joint-blue)"><i></i>Step</span><span style="color:var(--joint-gold)"><i></i>Decision</span><span style="color:var(--joint-cyan)"><i></i>Evidence</span><span style="color:var(--joint-red)"><i></i>Rejection</span></figcaption>`;
     sourceElement.replaceWith(shell);
 
     const graph = new joint.dia.Graph({}, { cellNamespace: joint.shapes });

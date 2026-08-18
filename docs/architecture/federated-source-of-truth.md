@@ -1,26 +1,26 @@
 # Federated Source of Truth
 
-## O termo
+## The term
 
-**Federated Source of Truth (FSoT)** é um padrão arquitetural descritivo, não uma especificação formal única. Ele expressa um modelo no qual diferentes sistemas permanecem autoritativos em seus domínios e uma camada coordenadora oferece interoperabilidade, correlação e visão unificada.
+**Federated Source of Truth (FSoT)** is a descriptive architectural pattern, not a single formal specification. It describes a model in which different systems remain authoritative in their domains while a coordinating layer provides interoperability, correlation, and a unified view.
 
-Definição adotada pelo produto:
+Definition adopted by the product:
 
-> Cada sistema permanece autoritativo para seu domínio. O DR Control Plane descobre, normaliza, correlaciona e reconcilia essas fontes em uma visão operacional unificada da capacidade de recuperação.
+> Each system remains authoritative for its domain. The DR Control Plane discovers, normalizes, correlates, and reconciles those sources into a unified operational view of recovery readiness.
 
-## Matriz de autoridade
+## Authority matrix
 
-| Entidade/campo | Autoridade | Cópia no control plane | Regra de conflito |
+| Entity/field | Authority | Copy in the control plane | Conflict rule |
 | --- | --- | --- | --- |
-| recovery plan e policy | repositório DR | documento validado + commit SHA | Git vence; execução congela SHA |
-| infraestrutura desejada | repositório Terraform | módulos, endereços e SHA | Git vence |
-| lineage/state Terraform | backend remoto | serial, lineage, digest e freshness | backend vence |
-| workloads desejados | repositório GitOps | objetos normalizados e SHA | Git vence |
-| recurso GCP existente | GCP API/CAI | asset com timestamp e provenance | API mais recente vence |
-| objeto Kubernetes existente | Kubernetes API | UID, generation, status e timestamp | API vence |
-| secret | Secret Manager | somente resource reference e versão | vault vence; valor nunca é copiado |
-| evidence | evidence store | índice, digest e URI | objeto imutável vence |
-| owner/RTO/RPO | cadastro governado do produto ou integração ITSM | valor e provenance | policy de ownership por atributo |
+| recovery plan and policy | DR repository | validated document + commit SHA | Git wins; execution freezes the SHA |
+| desired infrastructure | Terraform repository | modules, addresses, and SHA | Git wins |
+| Terraform lineage/state | remote backend | serial, lineage, digest, and freshness | backend wins |
+| desired workloads | GitOps repository | normalized objects and SHA | Git wins |
+| existing GCP resource | GCP API/CAI | asset with timestamp and provenance | latest API observation wins |
+| existing Kubernetes object | Kubernetes API | UID, generation, status, and timestamp | API wins |
+| secret | Secret Manager | resource reference and version only | vault wins; value is never copied |
+| evidence | evidence store | index, digest, and URI | immutable object wins |
+| owner/RTO/RPO | governed product record or ITSM integration | value and provenance | per-attribute ownership policy |
 
 ## Reconciliation
 
@@ -42,29 +42,29 @@ sequenceDiagram
   P->>E: decision + inputs + rule version
 ```
 
-## Por que não GitHub para tudo
+## Why not use GitHub for everything
 
-GitHub é excelente para desired state, revisão, histórico e aprovação. Ele não é o local adequado para state Terraform, estado runtime, métricas, segredos, locks distribuídos ou evidências que precisam sobreviver à perda/comprometimento da própria organização GitHub.
+GitHub is excellent for desired state, review, history, and approval. It is not the right place for Terraform state, runtime state, metrics, secrets, distributed locks, or evidence that must survive the loss or compromise of the GitHub organization itself.
 
-O control plane também não é “a nova verdade”. PostgreSQL funciona como **índice operacional materializado**. Cada registro precisa de:
+The control plane is not “the new truth” either. PostgreSQL acts as a **materialized operational index**. Each record needs:
 
-- `source_system` e `source_resource_id`;
-- `observed_at` e `expires_at`;
-- `source_revision`, etag ou resource version;
+- `source_system` and `source_resource_id`;
+- `observed_at` and `expires_at`;
+- `source_revision`, etag, or resource version;
 - `content_digest`;
-- nível de confiança quando a relação for inferida;
-- estado de reconciliação e último erro.
+- a confidence level when the relationship is inferred;
+- reconciliation state and the latest error.
 
-## Consistência e stale data
+## Consistency and stale data
 
-O produto aceita consistência eventual para inventário, mas não para decisões críticas. Antes de uma recovery run:
+The product accepts eventual consistency for inventory, but not for critical decisions. Before a recovery run:
 
-1. congele commits e versões das fontes declarativas;
-2. force refresh das fontes usadas no plano;
-3. rejeite dados além do freshness budget;
-4. recalcule policy sobre o snapshot congelado;
-5. atribua um digest ao execution plan;
-6. registre qualquer mudança posterior como novo drift, sem alterar silenciosamente o run em curso.
+1. freeze commits and versions of declarative sources;
+2. force a refresh of the sources used in the plan;
+3. reject data beyond the freshness budget;
+4. reevaluate policy against the frozen snapshot;
+5. assign a digest to the execution plan;
+6. record any later change as new drift without silently changing the active run.
 
-!!! warning "Regra de segurança"
-    Ausência ou indisponibilidade de uma fonte crítica produz estado `UNKNOWN`, nunca `HEALTHY`. Em recovery real, `UNKNOWN` bloqueia a execução salvo procedimento break-glass explicitamente governado.
+!!! warning "Safety rule"
+    A missing or unavailable critical source produces an `UNKNOWN` state, never `HEALTHY`. In real recovery, `UNKNOWN` blocks execution unless an explicitly governed break-glass procedure is used.

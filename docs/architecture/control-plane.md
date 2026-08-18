@@ -1,12 +1,12 @@
-# Arquitetura do control plane
+# Control plane architecture
 
-## Decisão principal
+## Primary decision
 
-O control plane é executado fora do GKE que pode precisar recuperar. Ele não substitui GitHub, Terraform, GCP, Kubernetes ou o evidence store: mantém um modelo materializado, com provenance e freshness, e orquestra operações usando adapters.
+The control plane runs outside the GKE environment it may need to recover. It does not replace GitHub, Terraform, GCP, Kubernetes, or the evidence store: it maintains a materialized model with provenance and freshness, and orchestrates operations through adapters.
 
-[Baixar o diagrama editável em XML do draw.io](../assets/diagrams/control-plane.drawio.xml){ .md-button .md-button--primary }
+[Download the editable draw.io XML diagram](../assets/diagrams/control-plane.drawio.xml){ .md-button .md-button--primary }
 
-## Diagrama em camadas
+## Layered diagram
 
 ```joint
 flowchart TB
@@ -86,23 +86,23 @@ flowchart TB
   class PG,Q,OT,ES persist;
 ```
 
-Todos os conectores são retos no portal e ortogonais no XML do draw.io. As cores identificam responsabilidade, não estado operacional.
+All connectors are straight in the portal and orthogonal in the draw.io XML. Colors identify responsibility, not operational state.
 
-## Componentes e contratos
+## Components and contracts
 
-| Componente | Responsabilidade | Não deve fazer |
+| Component | Responsibility | Must not |
 | --- | --- | --- |
-| Ingestion/adapters | buscar deltas, normalizar IDs, registrar provenance | decidir recovery sozinho |
-| Inventory service | materializar serviços, assets, owners e environments | substituir a fonte autoritativa |
-| Dependency graph | armazenar relações tipadas e gerar DAGs | inferir dependência crítica sem confiança |
-| Policy/ITSCM engine | avaliar gaps, tiers, RTO/RPO e readiness | conceder permissão cloud |
-| Orchestrator | congelar plano, executar fases e health gates | residir apenas no cluster recuperável |
-| Evidence service | registrar inputs, decisões, métricas e outputs | armazenar secrets ou tokens |
-| Plugin registry | resolver capabilities e versões de adapters | carregar plugin não assinado em produção |
+| Ingestion/adapters | fetch deltas, normalize IDs, record provenance | decide recovery alone |
+| Inventory service | materialize services, assets, owners, and environments | replace the authoritative source |
+| Dependency graph | store typed relationships and generate DAGs | infer a critical dependency without confidence |
+| Policy/ITSCM engine | assess gaps, tiers, RTO/RPO, and readiness | grant cloud permission |
+| Orchestrator | freeze the plan, execute phases and health gates | reside only in the recoverable cluster |
+| Evidence service | record inputs, decisions, metrics, and outputs | store secrets or tokens |
+| Plugin registry | resolve adapter capabilities and versions | load an unsigned plugin in production |
 
-## Topologia GCP-first
+## GCP-first topology
 
-O deployment inicial deve usar um **projeto dedicado de management/DR**, separado dos projetos protegidos. Banco, fila, chaves de assinatura e evidências devem atravessar regiões ou projetos conforme o threat model. Para SaaS, o control plane pode migrar para uma conta operada pelo fornecedor sem alterar os contratos de domínio.
+The initial deployment should use a **dedicated management/DR project**, separate from protected projects. The database, queue, signing keys, and evidence should span regions or projects according to the threat model. For SaaS, the control plane can move to a vendor-operated account without changing domain contracts.
 
 ```joint
 flowchart LR
@@ -149,9 +149,9 @@ flowchart LR
   class RG,RD,RI recovery;
 ```
 
-## Orquestração como máquina de estados
+## Orchestration as a state machine
 
-Uma execução deve ser persistida antes de começar e avançar somente por transições válidas.
+A run must be persisted before it starts and may advance only through valid transitions.
 
 ```joint
 stateDiagram-v2
@@ -174,14 +174,14 @@ stateDiagram-v2
   Evidencing --> [*]
 ```
 
-O cleanup é uma trilha paralela `always`, não uma transição opcional. Uma falha de cleanup deve aparecer como resultado próprio, sem apagar a causa original.
+Cleanup is a parallel `always` track, not an optional transition. A cleanup failure must appear as its own outcome without obscuring the original cause.
 
-## Disponibilidade do próprio control plane
+## Control plane availability
 
-- API stateless e horizontalmente escalável;
-- PostgreSQL com PITR e testes de restore;
-- fila durável com idempotency key por comando;
-- leases para impedir dois executors na mesma fase;
-- tokens de curta duração obtidos somente quando necessários;
-- último plano executável exportado de forma assinada para cenário break-glass;
-- métricas e evidências fora do failure domain principal.
+- stateless, horizontally scalable API;
+- PostgreSQL with PITR and restoration tests;
+- durable queue with an idempotency key per command;
+- leases to prevent two executors from running the same phase;
+- short-lived tokens obtained only when needed;
+- latest executable plan exported in signed form for a break-glass scenario;
+- metrics and evidence outside the primary failure domain.

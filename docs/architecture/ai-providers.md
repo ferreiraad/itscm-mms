@@ -1,21 +1,21 @@
-# AI providers: Codex Cloud e Gemini
+# AI providers: Codex Cloud and Gemini
 
-## Objetivo e limite
+## Purpose and boundary
 
-A IA do Disaster Recovery Control Plane é uma camada **advisory** para interpretar dados já descobertos. Ela não recebe autoridade cloud, não executa Terraform, não aplica manifests e não aprova recovery.
+AI in the Disaster Recovery Control Plane is an **advisory** layer for interpreting data that has already been discovered. It receives no cloud authority, does not run Terraform, does not apply manifests, and does not approve recovery.
 
-Casos de uso permitidos:
+Allowed use cases:
 
-| AI task type | Input mínimo | Output estruturado |
+| AI task type | Minimum input | Structured output |
 | --- | --- | --- |
-| `inventory-classification` | metadata e labels de assets | serviço, tipo, criticidade sugerida e confidence |
-| `dependency-inference` | relações técnicas redigidas | edges sugeridas, confidence e explicação |
-| `recovery-plan-review` | plano efetivo redigido | gaps, severidade e mitigação |
-| `evidence-summary` | manifesto e resultados de fase | resumo executivo e findings |
+| `inventory-classification` | asset metadata and labels | service, type, suggested criticality, and confidence |
+| `dependency-inference` | redacted technical relationships | suggested edges, confidence, and explanation |
+| `recovery-plan-review` | redacted effective plan | gaps, severity, and mitigation |
+| `evidence-summary` | manifest and phase results | executive summary and findings |
 
-Toda sugestão mantém provenance, confidence e estado `PROPOSED` até confirmação humana ou regra determinística independente.
+Every suggestion retains provenance, confidence, and `PROPOSED` status until human confirmation or an independent deterministic rule validates it.
 
-## Arquitetura provider-neutral
+## Provider-neutral architecture
 
 ```joint
 flowchart LR
@@ -49,35 +49,35 @@ flowchart LR
   class V,H,E proof;
 ```
 
-## Configurações separadas
+## Separate settings
 
-Não misture qualidade, profundidade de raciocínio e responsabilidade da IA:
+Do not conflate quality, reasoning depth, and AI responsibility:
 
-| Dimensão | Valores | Função |
+| Dimension | Values | Function |
 | --- | --- | --- |
-| `provider` | `codex-cloud`, `gemini-vertex-ai`, `gemini-api` | endpoint, identidade e contrato do adapter |
-| `modelTier` | `efficient`, `balanced`, `frontier`, `custom` | perfil portátil de capacidade/custo/latência |
-| `model` | ID resolvido ou customizado | modelo exato enviado ao provider |
-| `reasoningLevel` | `low`, `medium`, `high` | profundidade portátil comum aos adapters |
-| `taskType` | quatro tipos allowlisted | responsabilidade limitada da chamada |
-| `mode` | `advisory`, `evaluation` | produção assistiva ou avaliação offline |
+| `provider` | `codex-cloud`, `gemini-vertex-ai`, `gemini-api` | endpoint, identity, and adapter contract |
+| `modelTier` | `efficient`, `balanced`, `frontier`, `custom` | portable capability/cost/latency profile |
+| `model` | resolved or custom ID | exact model sent to the provider |
+| `reasoningLevel` | `low`, `medium`, `high` | portable reasoning depth shared by adapters |
+| `taskType` | four allowlisted types | limited responsibility of the call |
+| `mode` | `advisory`, `evaluation` | assisted production use or offline evaluation |
 
-O tier não deve selecionar silenciosamente “o modelo mais novo”. Um registry versionado resolve tier → modelo; a run congela modelo, versão do registry e reasoning level no execution plan e no evidence bundle.
+The tier must not silently select “the newest model.” A versioned registry resolves tier → model; the run freezes the model, registry version, and reasoning level in the execution plan and evidence bundle.
 
-## Registry inicial
+## Initial registry
 
 | Provider | Efficient | Balanced | Frontier |
 | --- | --- | --- | --- |
 | Codex Cloud | `gpt-5.6-luna` | `gpt-5.6-terra` | `gpt-5.6-sol` |
 | Gemini | `gemini-3.5-flash-lite` | `gemini-3.6-flash` | `gemini-3.1-pro-preview` |
 
-Os IDs são defaults iniciais, não um contrato eterno. Mudanças passam por evals e nova versão do registry. O uso de modelo preview deve ser bloqueado em recovery real salvo policy explícita.
+The IDs are initial defaults, not a permanent contract. Changes require evaluations and a new registry version. Preview models must be blocked in real recovery unless an explicit policy permits them.
 
-A documentação OpenAI posiciona Luna para alto volume, Terra para equilíbrio e Sol para capacidade máxima; a família GPT-5.6 expõe esforços `none`, `low`, `medium`, `high`, `xhigh` e `max`. O Disaster Recovery Control Plane usa inicialmente a interseção portátil `low|medium|high`. [OpenAI model guidance](https://developers.openai.com/api/docs/guides/latest-model/)
+OpenAI documentation positions Luna for high volume, Terra for balance, and Sol for maximum capability; the GPT-5.6 family exposes `none`, `low`, `medium`, `high`, `xhigh`, and `max` effort levels. The Disaster Recovery Control Plane initially uses the portable intersection `low|medium|high`. [OpenAI model guidance](https://developers.openai.com/api/docs/guides/latest-model/)
 
-No Gemini, modelos atuais usam `thinking_level` com suporte dependente do modelo; a camada portátil também restringe a `low|medium|high`. [Gemini thinking](https://ai.google.dev/gemini-api/docs/thinking)
+Current Gemini models use `thinking_level`, with support depending on the model; the portable layer also restricts values to `low|medium|high`. [Gemini thinking](https://ai.google.dev/gemini-api/docs/thinking)
 
-## Tradução do reasoning level
+## Reasoning-level translation
 
 ```joint
 flowchart TB
@@ -104,9 +104,9 @@ flowchart TB
   class OE,GT provider;
 ```
 
-Para `custom`, o adapter consulta suas capabilities e rejeita combinação inválida antes de enviar conteúdo. Nunca envie simultaneamente `thinking_level` e `thinking_budget` ao Gemini.
+For `custom`, the adapter checks its capabilities and rejects an invalid combination before sending content. Never send `thinking_level` and `thinking_budget` to Gemini simultaneously.
 
-## Exemplo de configuração
+## Configuration example
 
 ```yaml
 ai:
@@ -140,40 +140,40 @@ ai:
     blockRecoveryOnProviderFailure: false
 ```
 
-## Identidade e secrets
+## Identity and secrets
 
-- `codex-cloud`: token/API credential resolvido em runtime por secret reference;
-- `gemini-vertex-ai`: preferir OIDC/WIF e identidade GCP de curta duração;
-- `gemini-api`: API key apenas em secret manager e somente quando Vertex AI não for adequado;
-- nenhum token entra no YAML, GitHub input, log ou artifact;
-- o job mock atual não solicita nem lê qualquer uma dessas credenciais.
+- `codex-cloud`: token/API credential resolved at runtime through a secret reference;
+- `gemini-vertex-ai`: prefer OIDC/WIF and a short-lived GCP identity;
+- `gemini-api`: API key only in a secret manager and only when Vertex AI is unsuitable;
+- no token enters YAML, GitHub input, logs, or artifacts;
+- the current mock job neither requests nor reads any of these credentials.
 
-## Política de dados
+## Data policy
 
-Antes da chamada:
+Before the call:
 
-1. reduzir ao mínimo necessário para o `taskType`;
-2. remover secrets, tokens, kubeconfigs, state Terraform e dados pessoais;
-3. classificar `metadata-only` ou `redacted-config`;
-4. aplicar limite de bytes e lista de campos;
-5. calcular digest do input redigido;
-6. exigir output em JSON Schema;
-7. validar citações para assets/findings existentes;
-8. encaminhar para revisão humana.
+1. reduce data to the minimum required for the `taskType`;
+2. remove secrets, tokens, kubeconfig files, Terraform state, and personal data;
+3. classify it as `metadata-only` or `redacted-config`;
+4. apply a byte limit and field allowlist;
+5. calculate a digest of the redacted input;
+6. require JSON Schema output;
+7. validate references to existing assets/findings;
+8. send it for human review.
 
-Não persista raciocínio interno. Registre input redigido, output final estruturado, usage, latência, modelo efetivo, policy decision e digests.
+Do not persist internal reasoning. Record the redacted input, structured final output, usage, latency, effective model, policy decision, and digests.
 
-## Falha do provider
+## Provider failure
 
-Uma indisponibilidade de IA nunca pode bloquear uma recuperação emergencial já aprovada. `required-for-planning` pode impedir a publicação de um plano antes do incidente, mas a run executável congelada precisa permanecer independente do provider. Durante incidentes, falha de IA gera finding e fallback determinístico.
+AI unavailability must never block an already approved emergency recovery. `required-for-planning` may prevent a plan from being published before an incident, but the frozen executable run must remain independent of the provider. During incidents, an AI failure creates a finding and triggers a deterministic fallback.
 
-## Evals antes de ativar
+## Evaluations before activation
 
-- precisão de classificação e dependency edges;
-- false positives em findings críticos;
+- classification and dependency-edge accuracy;
+- false positives in critical findings;
 - schema compliance;
 - secret-leakage canaries;
-- groundedness em asset IDs fornecidos;
-- latência, tokens e custo por task type;
-- comparação por provider/tier/reasoning level;
-- regressão quando o registry muda de modelo.
+- grounding in supplied asset IDs;
+- latency, tokens, and cost per task type;
+- comparison by provider/tier/reasoning level;
+- regression testing when the registry changes models.

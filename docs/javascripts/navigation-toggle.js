@@ -25,7 +25,7 @@
     const apply = (collapsed) => {
       document.body.classList.toggle("dr-nav-collapsed", collapsed);
       button.setAttribute("aria-expanded", String(!collapsed));
-      button.setAttribute("aria-label", collapsed ? "Expandir navegação lateral" : "Recolher navegação lateral");
+      button.setAttribute("aria-label", collapsed ? "Expand sidebar navigation" : "Collapse sidebar navigation");
       button.title = collapsed ? "Expandir menu lateral" : "Recolher menu lateral";
     };
 

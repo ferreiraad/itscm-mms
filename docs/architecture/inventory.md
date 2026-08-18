@@ -1,8 +1,8 @@
-# Inventário e dependency graph
+# Inventory and dependency graph
 
-## Unidade central: serviço
+## Central unit: service
 
-O inventário começa no serviço de negócio, não no recurso cloud. Assets técnicos existem para explicar se esse serviço pode ser recuperado.
+The inventory starts with the business service, not the cloud resource. Technical assets exist to explain whether that service can be recovered.
 
 ```joint
 flowchart LR
@@ -38,26 +38,26 @@ flowchart LR
   class D,B data;
 ```
 
-## Modelo relacional inicial
+## Initial relational model
 
-PostgreSQL é suficiente no MVP. O grafo é representado por entidades e relações tipadas, com consultas recursivas quando necessário.
+PostgreSQL is sufficient for the MVP. The graph is represented by entities and typed relationships, with recursive queries when necessary.
 
-### SQLite no GitHub?
+### SQLite in GitHub?
 
-Um arquivo SQLite pode tecnicamente ser commitado, mas não deve ser a base runtime do produto:
+A SQLite file can technically be committed, but it should not be the product's runtime database:
 
-| Uso | Decisão | Motivo |
+| Use | Decision | Reason |
 | --- | --- | --- |
-| desenvolvimento local | permitido | setup simples e apenas um writer |
-| appliance single-node | permitido com backup externo | operação deliberadamente sem concorrência |
-| cache reconstruível de discovery | permitido fora do Git | perda não afeta a fonte autoritativa |
-| artifact de uma simulação | permitido, se redigido | snapshot imutável para download e diagnóstico |
-| inventário compartilhado | PostgreSQL | concorrência, transações, backup, HA e queries |
-| arquivo `.db` versionado no Git | não recomendado | binário sem diff/merge, locking ou escrita concorrente |
+| local development | allowed | simple setup and a single writer |
+| single-node appliance | allowed with external backup | deliberately nonconcurrent operation |
+| rebuildable discovery cache | allowed outside Git | loss does not affect the authoritative source |
+| simulation artifact | allowed if redacted | immutable snapshot for download and diagnosis |
+| shared inventory | PostgreSQL | concurrency, transactions, backup, HA, and queries |
+| `.db` file versioned in Git | not recommended | binary with no diff/merge and with locking or concurrent-write issues |
 
-GitHub continua adequado a YAML/JSON declarativo, schemas, policies e recovery plans. Uma pipeline não deve alterar e commitar SQLite de volta ao repositório: além de conflitos, isso mistura estado runtime com desired state e exige permissão de escrita desnecessária.
+GitHub remains suitable for declarative YAML/JSON, schemas, policies, and recovery plans. A pipeline should not modify and commit SQLite back to the repository: besides causing conflicts, that mixes runtime state with desired state and requires unnecessary write permission.
 
-| Tabela | Campos essenciais |
+| Table | Essential fields |
 | --- | --- |
 | `tenants` | id, name, policy_set_id |
 | `services` | id, name, tier, criticality, rto, rpo, owner_id |
@@ -71,9 +71,9 @@ GitHub continua adequado a YAML/JSON declarativo, schemas, policies e recovery p
 | `phase_runs` | run_id, phase, attempt, state, metrics, evidence_uri |
 | `findings` | service_id, rule_id, severity, status, first_seen, last_seen |
 
-## Relações
+## Relationships
 
-`dependency_type` precisa ter semântica operacional:
+`dependency_type` needs operational semantics:
 
 - `HOSTED_ON`: workload → cluster;
 - `DEPENDS_ON`: service → database;
@@ -84,20 +84,20 @@ GitHub continua adequado a YAML/JSON declarativo, schemas, policies e recovery p
 - `RECOVERED_FROM`: asset → recovery point;
 - `OWNED_BY`: service → team.
 
-Cada relação possui `source`, `confidence`, `observed_at` e, quando inferida, `explanation`. Relações críticas de baixa confiança geram uma tarefa de confirmação humana.
+Each relationship has `source`, `confidence`, `observed_at`, and, when inferred, `explanation`. Low-confidence critical relationships generate a human confirmation task.
 
-## Readiness por serviço
+## Readiness by service
 
-O score facilita priorização, mas nunca deve esconder controles binários.
+The score helps with prioritization but must never hide binary controls.
 
-| Dimensão | Exemplo de gate |
+| Dimension | Example gate |
 | --- | --- |
-| Coverage | todos os assets críticos estão ligados a um plano |
-| Recoverability | recovery point íntegro e dentro do RPO |
-| Reproducibility | fontes e módulos resolvidos para revisões imutáveis |
-| Access | identidade de recovery e permissões validadas |
-| Test recency | último exercício dentro da cadence definida |
-| Performance | RTO/RPO medidos dentro do objetivo |
-| Evidence | bundle íntegro, assinado e retido |
+| Coverage | all critical assets are linked to a plan |
+| Recoverability | recovery point is valid and within the RPO |
+| Reproducibility | sources and modules are resolved to immutable revisions |
+| Access | recovery identity and permissions are validated |
+| Test recency | latest exercise falls within the defined cadence |
+| Performance | measured RTO/RPO are within the objective |
+| Evidence | bundle is intact, signed, and retained |
 
-Exemplo de apresentação: `Readiness 84/100 — BLOCKED`, pois um único gate obrigatório (`database recovery point integrity`) está vermelho. O score não converte bloqueio em aprovação.
+Example presentation: `Readiness 84/100 — BLOCKED`, because a single mandatory gate (`database recovery point integrity`) is red. The score does not turn a block into approval.
